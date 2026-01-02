@@ -1,0 +1,227 @@
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif !important;
+    }
+
+    body {
+        background: #1a1a1a !important;
+        color: #fff !important;
+        overflow-x: hidden;
+    }
+
+    /* Protect headings from WP themes */
+    .hero-title,
+    .hero-sub,
+    .btn-services {
+        color: #fff !important;
+    }
+
+    /* FLOATING SHAPES */
+    .float-shape {
+        position: absolute;
+        background: rgba(198, 255, 49, 0.18);
+        border-radius: 50%;
+        animation: floatShape 10s linear infinite;
+        z-index: 1;
+        filter: blur(2px);
+    }
+
+    @keyframes floatShape {
+        0% { transform: translateY(100vh) translateX(0) rotate(0deg); }
+        50% { transform: translateY(40vh) translateX(40vw) rotate(180deg); }
+        100% { transform: translateY(-100vh) translateX(-40vw) rotate(360deg); }
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+        width: 100%;
+        min-height: 100vh;
+        padding: 40px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-title, .hero-sub {
+        z-index: 5;
+        transition: 0.3s ease;
+        text-shadow: 2px 2px 20px rgba(0,0,0,0.8);
+        animation: floatText 3.5s ease-in-out infinite;
+    }
+
+    @keyframes floatText {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+        100% { transform: translateY(0); }
+    }
+
+    .hero-title {
+        font-size: clamp(32px, 7vw, 90px);
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .hero-sub {
+        font-size: clamp(26px, 6vw, 70px);
+        font-weight: 700;
+    }
+
+    .hero-title:hover,
+    .hero-sub:hover {
+        transform: scale(1.08) rotateX(6deg) rotateY(6deg);
+    }
+
+    /* BUTTON GROUP */
+    .btn-group {
+        margin-top: 35px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+        z-index: 10;
+    }
+
+    .btn {
+        padding: 14px 30px;
+        font-size: 18px;
+        font-weight: 600;
+        border-radius: 12px;
+        cursor: pointer;
+        border: 2px solid #fff;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: 0.4s ease;
+        animation: floatButton 2.5s ease-in-out infinite;
+    }
+
+    @keyframes floatButton {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-8px); }
+        100% { transform: translateY(0px); }
+    }
+
+    .btn-quote {
+        background: #c6ff31;
+        color: #000 !important;
+        border: none;
+    }
+
+    .btn-quote:hover {
+        transform: translateY(-8px) scale(1.12) rotateZ(3deg);
+        background: #ddff4e;
+        box-shadow: 0 18px 30px rgba(198,255,49,0.5);
+    }
+
+    .btn-services {
+        background: transparent;
+        color: #fff !important;
+    }
+
+    .btn-services:hover {
+        background: #fff;
+        color: #000 !important;
+        transform: translateY(-8px) scale(1.12) rotateZ(-3deg);
+        box-shadow: 0 18px 30px rgba(255,255,255,0.4);
+    }
+
+    /* IMAGE STRIP */
+    .image-strip {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        gap: 15px;
+        padding: 20px 10px 40px;
+    }
+
+    .image-strip img {
+        height: 200px;
+        width: clamp(180px, 45vw, 300px);
+        object-fit: cover;
+        border-radius: 12px;
+        opacity: 0.85;
+        transition: 0.5s ease;
+        flex-shrink: 0;
+    }
+
+    .image-strip img:hover {
+        transform: scale(1.2) translateY(-10px);
+        opacity: 1;
+        box-shadow: 0 20px 30px rgba(0,0,0,0.6);
+    }
+
+    /* --- RESPONSIVE BREAKPOINTS --- */
+
+    /* Tablets */
+    @media (max-width: 768px) {
+        .btn {
+            font-size: 16px;
+            padding: 12px 25px;
+        }
+
+        .image-strip img {
+            height: 160px;
+        }
+    }
+
+    /* Mobile */
+    @media (max-width: 480px) {
+        .hero-title {
+            font-size: 32px !important;
+        }
+
+        .hero-sub {
+            font-size: 26px !important;
+        }
+
+        .btn-group {
+            gap: 10px;
+        }
+
+        .btn {
+            width: 100%;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .image-strip img {
+            width: 75%;
+            height: 150px;
+        }
+    }
+</style>
+
+<div class="hero-section">
+
+    <!-- FLOATING SHAPES -->
+    <div class="float-shape" style="top:20%; left:10%; width:90px; height:90px;"></div>
+    <div class="float-shape" style="top:50%; left:70%; width:140px; height:140px;"></div>
+    <div class="float-shape" style="top:80%; left:30%; width:70px; height:70px;"></div>
+    <div class="float-shape" style="top:10%; left:5%; width:70px; height:70px;"></div>
+
+    <h1 class="hero-title">Let’s Create Something</h1>
+    <h1 class="hero-sub">Extraordinary</h1>
+
+    <div class="btn-group">
+        <button class="btn btn-quote">Get a Quote ➜</button>
+        <button class="btn btn-services">Explore Our Services ➜</button>
+    </div>
+</div>
+
+<div class="image-strip">
+    <img src="https://i.pinimg.com/1200x/3c/01/ec/3c01ec4b5039be727c99fd50e65e5043.jpg">
+    <img src="https://i.pinimg.com/1200x/7e/dc/d9/7edcd94425df7c8445d6988ae833dbd1.jpg">
+    <img src="https://i.pinimg.com/1200x/e4/4a/90/e44a907dd6e62ff502270f8a51b6a95f.jpg">
+    <img src="https://i.pinimg.com/1200x/92/5a/5f/925a5f7e1b69b39dbaf4f97d3f88f044.jpg">
+    <img src="https://i.pinimg.com/736x/c7/6a/03/c76a036abc70337cdbaca3f722e9cee8.jpg">
+    <img src="https://i.pinimg.com/1200x/f6/61/a0/f661a0831e7480b79c9dc534ac7b0864.jpg">
+    <img src="https://i.pinimg.com/736x/41/9b/4a/419b4a006527d92754e1871be273de38.jpg">
+</div>

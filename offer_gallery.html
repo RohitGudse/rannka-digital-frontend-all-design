@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery With Information</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background: #000;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+        }
+
+        .wrapper {
+            display: flex;
+            gap: 40px;
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        /* LEFT SIDE — IMAGE GALLERY */
+        .gallery {
+            width: 60%;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 600px;
+            object-fit: contain;
+            border: 5px solid #ffffff;
+            border-radius: 8px;
+        }
+
+        .thumbnails {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .thumbnails img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 3px solid transparent;
+            border-radius: 5px;
+        }
+
+        .thumbnails img.active {
+            border: 3px solid #b7ff00;
+        }
+
+        .arrow {
+            position: absolute;
+            top: 50%;
+            font-size: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #b7ff00;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 50%;
+            transform: translateY(-50%);
+        }
+
+        .arrow-left {
+            left: -40px;
+        }
+
+        .arrow-right {
+            right: -40px;
+        }
+
+        /* RIGHT SIDE — INFORMATION BOX */
+        .info-box {
+            width: 40%;
+            padding: 20px;
+            background: #111;
+            border-radius: 10px;
+            border: 2px solid #333;
+        }
+
+        .info-title {
+            font-size: 28px;
+            color: #b7ff00;
+            margin-bottom: 15px;
+        }
+
+        .info-description {
+            font-size: 18px;
+            line-height: 28px;
+            color: #ddd;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 900px) {
+            .wrapper {
+                flex-direction: column;
+            }
+
+            .gallery,
+            .info-box {
+                width: 100%;
+            }
+        }
+
+
+        /* =======================================responsive -========================================= */
+        /* EXTRA RESPONSIVE FIXES (ADDED ONLY) */
+
+        @media(max-width: 1200px) {
+            .main-image {
+                height: 450px;
+            }
+        }
+
+        @media(max-width: 992px) {
+            .main-image {
+                height: 380px;
+            }
+        }
+
+        @media(max-width: 768px) {
+
+            body {
+                padding: 20px;
+            }
+
+            .wrapper {
+                flex-direction: column;
+                gap: 25px;
+            }
+
+            .gallery {
+                width: 100%;
+            }
+
+            .info-box {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .info-title {
+                font-size: 24px;
+            }
+
+            .info-description {
+                font-size: 16px;
+                line-height: 26px;
+            }
+
+            .main-image {
+                height: 300px;
+                object-fit: cover;
+            }
+
+            .thumbnails img {
+                width: 70px;
+                height: 70px;
+            }
+
+            .arrow {
+                font-size: 22px;
+                padding: 6px;
+                top: 50%;
+            }
+
+            .arrow-left {
+                left: 10px;
+            }
+
+            .arrow-right {
+                right: 10px;
+            }
+        }
+
+        @media(max-width: 480px) {
+
+            .main-image {
+                height: 230px;
+            }
+
+            .thumbnails {
+                gap: 6px;
+            }
+
+            .thumbnails img {
+                width: 55px;
+                height: 55px;
+            }
+
+            .info-title {
+                font-size: 20px;
+            }
+
+            .info-description {
+                font-size: 15px;
+                line-height: 24px;
+            }
+
+            .arrow {
+                font-size: 18px;
+                padding: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrapper">
+
+        <!-- LEFT SIDE -->
+        <div class="gallery">
+            <div style="position: relative;">
+                <img id="mainImage" class="main-image"
+                    src="https://i.pinimg.com/1200x/e5/d6/a6/e5d6a6f1ba915455498b0f91f2accadd.jpg" alt="Main">
+
+                <span class="arrow arrow-left" onclick="prevImage()">&#10094;</span>
+                <span class="arrow arrow-right" onclick="nextImage()">&#10095;</span>
+            </div>
+
+            <div class="thumbnails">
+                <img src="https://i.pinimg.com/1200x/e5/d6/a6/e5d6a6f1ba915455498b0f91f2accadd.jpg"
+                    onclick="changeImage(0)" class="active">
+                <img src="https://i.pinimg.com/736x/75/1e/70/751e7039b43c61696a7143483de0e84d.jpg"
+                    onclick="changeImage(1)">
+                <img src="https://i.pinimg.com/1200x/f2/a6/f0/f2a6f075d734c6c5eafc81371143fa80.jpg"
+                    onclick="changeImage(2)">
+                <img src="https://i.pinimg.com/1200x/f2/1f/27/f21f276baa815c8a8d95f1d71b38d309.jpg"
+                    onclick="changeImage(3)">
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE INFO -->
+        <div class="info-box">
+            <h2 id="infoTitle" class="info-title">Modern Home Design</h2>
+            <p id="infoDescription" class="info-description">
+                Modern Home Design reflects a perfect combination of simplicity, functionality, and timeless elegance.
+                It embraces the beauty of clean architectural lines, open floor concepts, and a thoughtful balance
+                between indoor and outdoor spaces. With the use of premium materials, large glass openings, and
+                contemporary textures, modern homes create an atmosphere that feels both luxurious and inviting. Every
+                aspect of the design focuses on maximizing natural light, enhancing spatial efficiency, and providing a
+                seamless flow between rooms. The integration of smart technology, energy-efficient systems, and
+                minimalistic aesthetics brings unmatched comfort and sophistication to modern living. Whether it’s the
+                sleek façade, the stylish interiors, or the beautifully landscaped outdoor areas, a modern home stands
+                as a symbol of refined living built for today’s lifestyle needs.
+            </p>
+        </div>
+
+    </div>
+
+
+
+
+
+    <script>
+        const images = [
+            {
+                src: "https://i.pinimg.com/1200x/e5/d6/a6/e5d6a6f1ba915455498b0f91f2accadd.jpg",
+                title: "Modern Home Design",
+                description: "This model showcases a stylish modern entrance room designed with expansive glass panels that bring in abundant natural light, creating a clean and elegant visual appeal. The structure features a premium luxury finish, combining modern materials and soft-toned textures that enhance the overall sophistication of the space. With its sleek sliding glass doors and minimalistic exterior curves, this design perfectly balances aesthetics, practicality, and comfort, making it ideal for both contemporary homes and compact office spaces."
+            },
+            {
+                src: "https://i.pinimg.com/736x/75/1e/70/751e7039b43c61696a7143483de0e84d.jpg",
+                title: "Compact Smart Room",
+                description: "The Compact Smart Room is designed to maximize comfort and functionality within a minimal footprint, making it an ideal choice for modern urban living. Its layout is intelligently planned to ensure every inch of space serves a purpose, offering a perfect blend of privacy, usability, and elegance. Crafted with high-quality materials and sleek architectural lines, this compact structure functions as a private work studio, a peaceful relaxation zone, or a stylish extension to any home. The large front panel, smooth sliding door system, and soft interior lighting come together to create an environment that feels spacious despite its compact size, offering a premium and efficient space solution."
+            },
+            {
+                src: "https://i.pinimg.com/1200x/f2/a6/f0/f2a6f075d734c6c5eafc81371143fa80.jpg",
+                title: "Luxury Glass Cabin",
+                description: "The Luxury Glass Cabin represents the pinnacle of modern architectural elegance, designed to offer a seamless blend of transparency, comfort, and contemporary styling. Built with expansive floor-to-ceiling glass panels, the cabin creates an immersive visual connection with the surrounding environment while maintaining a refined sense of privacy. Its premium metallic framing, sophisticated lighting layout, and minimalist structural design make it an exceptional choice for high-end residential spaces, corporate settings, creative studios, and premium outdoor extensions. With its luxurious finish and thoughtfully engineered layout, this cabin ensures a spacious, bright, and inspiring atmosphere that elevates both aesthetic beauty and practical usability."
+            },
+            {
+                src: "https://i.pinimg.com/1200x/f2/1f/27/f21f276baa815c8a8d95f1d71b38d309.jpg",
+                title: "Premium Outdoor Room",
+                description: "The Premium Outdoor Room is designed as a luxurious extension of modern living, combining open-air comfort with refined architectural detailing. Crafted to seamlessly integrate with gardens, terraces, and landscape spaces, this room offers the perfect balance of privacy, elegance, and functionality. The structure features high-grade materials, weather-resistant engineering, and contemporary styling, making it ideal for year-round use. Whether utilized as a personal relaxation lounge, an outdoor office space, a fitness corner, or a stylish guest retreat, the Premium Outdoor Room elevates any environment through its sophisticated presence and thoughtfully planned layout. With wide glass openings, sleek panel finishes, and soft ambient lighting, the space creates a serene yet luxurious atmosphere that enhances modern outdoor living."
+            }
+        ];
+
+        const mainImage = document.getElementById("mainImage");
+        const thumbnails = document.querySelectorAll(".thumbnails img");
+        const infoTitle = document.getElementById("infoTitle");
+        const infoDescription = document.getElementById("infoDescription");
+        let currentIndex = 0;
+
+        function updateContent() {
+            mainImage.src = images[currentIndex].src;
+            infoTitle.textContent = images[currentIndex].title;
+            infoDescription.textContent = images[currentIndex].description;
+
+            thumbnails.forEach(t => t.classList.remove("active"));
+            thumbnails[currentIndex].classList.add("active");
+        }
+
+        function changeImage(index) {
+            currentIndex = index;
+            updateContent();
+        }
+
+        function nextImage() {
+            currentIndex = (currentIndex + 1) % images.length;
+            updateContent();
+        }
+
+        function prevImage() {
+            currentIndex = (currentIndex - 1 + images.length) % images.length;
+            updateContent();
+        }
+    </script>
+
+</body>
+
+</html>

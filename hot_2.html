@@ -1,0 +1,233 @@
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif !important;
+    }
+
+    body {
+        background: #000;
+        overflow-x: hidden;
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 70px 7%;
+        flex-wrap: wrap;
+        position: relative;
+        gap: 40px;
+    }
+
+    /* FLOAT SHAPES */
+    .bg-shape {
+        position: absolute;
+        width: 250px;
+        height: 250px;
+        background: rgba(255, 255, 255, 0.20);
+        border-radius: 50%;
+        filter: blur(45px);
+        z-index: -1;
+        animation: float 6s infinite ease-in-out;
+    }
+
+    .shape1 {
+        top: -50px;
+        left: -60px;
+    }
+
+    .shape2 {
+        bottom: -60px;
+        right: -60px;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(20px);
+        }
+
+        100% {
+            transform: translateY(0px);
+        }
+    }
+
+    /* LEFT CONTENT */
+    .hero-left {
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .hero-left h4 {
+        font-size: 38px;
+        color: #fff;
+        margin-bottom: 10px;
+    }
+
+    .hero-left h1 {
+        font-size: 50px;
+        color: #fff;
+        line-height: 1.1;
+        margin-bottom: 20px;
+    }
+
+    .hero-left p {
+        font-size: 20px;
+        color: #fff;
+        max-width: 700px;
+        margin-bottom: 30px;
+    }
+
+    /* BUTTONS */
+    .btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .primary-btn,
+    .outline-btn {
+        padding: 12px 28px;
+        border-radius: 6px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .primary-btn {
+        background: #fff;
+        color: #b3ff00;
+    }
+
+    .primary-btn:hover {
+        background: #000;
+        color: #b3ff00;
+        border: 2px solid #b3ff00;
+    }
+
+    .outline-btn {
+        border: 2px solid #fff;
+        color: #b3ff00;
+    }
+
+    .outline-btn:hover {
+        background: #b3ff00;
+        color: #000;
+    }
+
+    /* RIGHT IMAGE */
+    .hero-right {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        min-width: 300px;
+    }
+
+    .hero-right img {
+        width: 340px;
+        max-width: 100%;
+        border-radius: 30px;
+        transition: 0.5s ease;
+        filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+    }
+
+    .hero-right img:hover {
+        transform: scale(1.08) rotateX(5deg) rotateY(-5deg);
+        filter: drop-shadow(0 30px 50px rgba(255, 255, 0, 0.4));
+    }
+
+    /* TABLET RESPONSIVE */
+    @media (max-width: 900px) {
+
+        .bg-shape {
+            width: 180px;
+            height: 180px;
+        }
+
+        .hero-left h4 {
+            font-size: 28px;
+        }
+
+        .hero-left h1 {
+            font-size: 40px;
+        }
+
+        .hero-left p {
+            font-size: 18px;
+        }
+
+        .hero-right img {
+            width: 260px;
+        }
+    }
+
+    /* MOBILE RESPONSIVE */
+    @media (max-width: 500px) {
+
+        .hero-section {
+            text-align: center;
+            padding: 50px 5%;
+        }
+
+        .bg-shape {
+            width: 150px;
+            height: 150px;
+            filter: blur(30px);
+        }
+
+        .shape1 {
+            top: -20px;
+            left: -20px;
+        }
+
+        .shape2 {
+            bottom: -20px;
+            right: -20px;
+        }
+
+        .hero-left h4 {
+            font-size: 24px;
+        }
+
+        .hero-left h1 {
+            font-size: 32px;
+        }
+
+        .hero-left p {
+            font-size: 16px;
+        }
+
+        .btns {
+            justify-content: center;
+        }
+    }
+</style>
+
+<!-- HERO SECTION -->
+<div class="hero-section">
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+
+    <div class="hero-left">
+        <h4>🚚 FREE DELIVERY WORLDWIDE</h4>
+        <h1>Love Your Skin,<br>Every Day</h1>
+        <p>Elevate your glow with clean, science-backed skincare—cruelty-free, sustainable, and packed with antioxidants
+            for healthy skin.</p>
+
+        <div class="btns">
+            <div class="primary-btn">Order Now →</div>
+            <div class="outline-btn">Find Out More</div>
+        </div>
+    </div>
+
+    <div class="hero-right">
+        <img src="https://i.pinimg.com/1200x/bf/c2/d5/bfc2d562f1680f38e2ea9c9564a0d7c9.jpg" alt="product">
+    </div>
+</div>

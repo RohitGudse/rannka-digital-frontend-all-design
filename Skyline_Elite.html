@@ -1,0 +1,285 @@
+<style>
+    /* RESET */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif !important;
+    }
+
+    body {
+        background: #000 !important;
+        color: #fff !important;
+        overflow-x: hidden !important;
+    }
+
+    /* MAIN SECTION */
+    .property-page {
+        width: 100%;
+        padding: 60px 5%;
+        animation: fadeIn 1.5s ease;
+        position: relative;
+    }
+
+    .property-page * {
+        color: #fff !important;
+        /* FIX WORDPRESS OVERRIDE */
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* FLOATING GLOW BACKGROUND */
+    .property-page::before {
+        content: "";
+        position: absolute;
+        top: -180px;
+        left: 50%;
+        width: 420px;
+        height: 420px;
+        background: radial-gradient(circle, #b3ff00 0%, transparent 70%);
+        filter: blur(120px);
+        transform: translateX(-50%);
+        z-index: -1;
+        animation: floatGlow 6s infinite alternate ease-in-out;
+    }
+
+    @keyframes floatGlow {
+        from {
+            transform: translateX(-50%) translateY(20px);
+        }
+
+        to {
+            transform: translateX(-50%) translateY(-20px);
+        }
+    }
+
+    /* HOT TAG */
+    .hot-offer {
+        padding: 12px 25px;
+        background: linear-gradient(45deg, #b3ff00, #2b4400);
+        font-weight: 800;
+        font-size: 22px;
+        width: fit-content;
+        margin: 0 auto 30px auto;
+        border-radius: 40px;
+        animation: pulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+        from {
+            transform: scale(1);
+            box-shadow: 0 0 10px #b3ff00;
+        }
+
+        to {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px #b3ff00;
+        }
+    }
+
+    /* TITLES */
+    .property-title {
+        text-align: center;
+        font-size: 50px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+        line-height: 1.2;
+    }
+
+    .property-subtitle {
+        text-align: center;
+        font-size: 22px;
+        margin-bottom: 40px;
+        color: #d7d7d7;
+    }
+
+    /* IMAGE GALLERY RESPONSIVE GRID */
+    .image-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+        margin-bottom: 50px;
+    }
+
+    .img-box {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #000;
+        transition: 0.5s ease;
+        transform-style: preserve-3d;
+    }
+
+    .img-box img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+        border-radius: 18px;
+    }
+
+    .img-box:hover {
+        transform: rotateY(12deg) rotateX(6deg) scale(1.05);
+        box-shadow: 0 20px 35px rgba(179, 255, 0, 0.4);
+    }
+
+    .img-box::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 70%;
+        height: 80%;
+        background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transform: translateX(-100%);
+        transition: 0.6s;
+    }
+
+    .img-box:hover::after {
+        transform: translateX(100%);
+    }
+
+    /* CONTENT BOX */
+    .details-box {
+        background: #111;
+        padding: 28px;
+        border-radius: 14px;
+        border: 1px solid #2a2a2a;
+        margin-bottom: 28px;
+        transition: 0.4s;
+        box-shadow: 0 0 18px rgba(179, 255, 0, 0.15);
+    }
+
+    .details-box:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 0 25px rgba(179, 255, 0, 0.35);
+    }
+
+    .details-box h3 {
+        font-size: 34px;
+        margin-bottom: 12px;
+        color: #b3ff00 !important;
+    }
+
+    .details-box p,
+    .details-box ul {
+        font-size: 18px;
+        line-height: 1.7;
+        color: #ccc !important;
+    }
+
+    /* BUTTON */
+    .checkout-btn {
+        display: block;
+        text-align: center;
+        margin: 40px auto;
+        padding: 14px 38px;
+        background: linear-gradient(45deg, #b3ff00, #00ffa2);
+        color: #000 !important;
+        border-radius: 50px;
+        font-size: 20px;
+        font-weight: 800;
+        text-decoration: none !important;
+        transition: 0.4s;
+    }
+
+    .checkout-btn:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 0 25px #b3ff00;
+    }
+
+    /* MOBILE RESPONSIVE */
+    @media(max-width: 600px) {
+        .property-title {
+            font-size: 32px;
+        }
+
+        .property-subtitle {
+            font-size: 18px;
+        }
+
+        .details-box h3 {
+            font-size: 26px;
+        }
+
+        .details-box p,
+        .details-box ul {
+            font-size: 16px;
+        }
+
+        .hot-offer {
+            font-size: 18px;
+        }
+
+        .img-box img {
+            height: 200px;
+        }
+
+        .checkout-btn {
+            width: 95%;
+            font-size: 18px;
+        }
+    }
+</style>
+
+
+<div class="property-page">
+
+    <div class="hot-offer">🔥 Skyline Elite Residences</div>
+
+    <h1 class="property-title">Skyline Elite Residences</h1>
+    <p class="property-subtitle">Gated Community • Luxury Living • High Appreciation Zone</p>
+
+    <div class="image-gallery">
+        <div class="img-box"><img src="https://i.pinimg.com/474x/e0/81/02/e08102bb5205929f9b708c87100bab3e.jpg"></div>
+        <div class="img-box"><img src="https://i.pinimg.com/736x/de/8c/e7/de8ce74e7606c96966121c0e1269e853.jpg"></div>
+        <div class="img-box"><img src="https://i.pinimg.com/736x/57/f0/65/57f065f05994732545724275953e071a.jpg"></div>
+    </div>
+
+    <div class="details-box">
+        <h3>✨ Overview</h3>
+        <p>Skyline Elite Residences offers ultra-premium living in an exclusive gated community with smart planning and
+            modern amenities.</p>
+    </div>
+
+    <div class="details-box">
+        <h3>🏡 Key Features</h3>
+        <ul>
+            <li>Premium 24×7 security</li>
+            <li>60ft & 40ft wide roads</li>
+            <li>Underground electricity cabling</li>
+            <li>High-end CCTV surveillance</li>
+            <li>Water + drainage connection ready</li>
+            <li>Developed layout with streetlights</li>
+            <li>Kids’ park & jogging tracks</li>
+            <li>Luxury clubhouse & fitness zone</li>
+            <li>100% clear title & government approved</li>
+        </ul>
+    </div>
+
+    <div class="details-box">
+        <h3>💰 Premium Pricing</h3>
+        <p><strong style="color:#b3ff00;font-size:26px;">₹ 1,999 / Sq.ft</strong><br>(Limited Launch Price)</p>
+        <p>Available Options: 2BHK • 3BHK • 4BHK • Penthouse</p>
+    </div>
+
+    <div class="details-box">
+        <h3>📍 Prime Location</h3>
+        <p>Located in a rapidly growing zone with connectivity to schools, malls, hospitals, and highways — perfect for
+            lifestyle & investment.</p>
+    </div>
+
+    <a href="#" class="checkout-btn">Book Your Skyline Residence</a>
+
+</div>

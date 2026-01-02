@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Showcase</title>
+
+<style>
+    body{
+        margin:0;
+        padding:0;
+        background:#000000;
+        font-family:Arial, sans-serif;
+    }
+
+    .container{
+        width:70%;
+        margin:60px auto;
+        display:grid;
+        grid-template-columns:repeat(2,1fr);
+        gap:40px;
+    }
+
+    /* CARD WRAPPER */
+    .box{
+        position:relative;
+        overflow:hidden;
+        border-radius:18px;
+        box-shadow:0 12px 25px rgba(0,0,0,0.15);
+        cursor:pointer;
+    }
+
+    .box img{
+        width:100%;
+        transition:transform 1s ease;
+    }
+
+    .box:hover img{
+        transform:scale(1.20);
+    }
+
+    /* DIAGONAL OVERLAY */
+    .overlay{
+        position:absolute;
+        top:100%;
+        left:0;
+        width:100%;
+        height:100%;
+        background:linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.4));
+        color:white;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        font-size:24px;
+        padding:20px;
+        text-align:center;
+        transition:all 0.6s ease;
+    }
+
+    .box:hover .overlay{
+        top:0;
+    }
+
+    /* FLOATING MOVING ICON */
+    .float-icon{
+        position:absolute;
+        bottom:-60px;
+        left:20px;
+        font-size:45px;
+        opacity:0;
+        animation:fly 4s infinite linear;
+    }
+
+    @keyframes fly {
+        0%{ bottom:-60px; opacity:0; transform:rotate(0deg); }
+        20%{ opacity:1; }
+        50%{ bottom:70%; transform:rotate(180deg); }
+        90%{ opacity:1; }
+        100%{ bottom:120%; opacity:0; transform:rotate(360deg); }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- FIRST CARD -->
+    <div class="box">
+        <img src="https://i.pinimg.com/736x/dc/b4/ef/dcb4eff2da7bb86cd757c38fe8cd97f0.jpg" />
+
+        <div class="float-icon">Limited Time Offer </div>
+
+        <div class="overlay">
+            Luxury Kitchen Interior — Designed for Modern Living
+        </div>
+    </div>
+
+    <!-- SECOND CARD -->
+    <div class="box">
+        <img src="https://i.pinimg.com/736x/75/49/de/7549de52db21520c6e8f5b86babe26bd.jpg" />
+
+        <div class="float-icon">Exclusive Festival Discount</div>
+
+        <div class="overlay">
+            Premium Architectural Style — Elegant & Contemporary
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

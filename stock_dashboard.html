@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* ================= WORDPRESS SAFE RESET ================= */
+        .project-slider * {
+            all: unset;
+            display: revert;
+            box-sizing: border-box;
+        }
+
+        .project-slider div,
+        .project-slider img,
+        .project-slider a,
+        .project-slider button {
+            display: block;
+        }
+
+        /* ================= WRAPPER ================= */
+        .project-slider {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            position: relative;
+            overflow: hidden;
+            padding: 80px 0;
+            perspective: 1400px;
+            /* 🔥 curve depth */
+        }
+
+        /* ================= TRACK ================= */
+        .slide-track {
+            display: flex;
+            gap: 30px;
+            transition: transform 0.9s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        /* ================= SLIDE ================= */
+        .slide {
+            min-width: 33.33%;
+            height: 430px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform .9s ease, opacity .6s ease;
+            opacity: .5;
+        }
+
+        /* CENTER */
+        .slide.active {
+            transform: translateY(0) rotateY(0deg) scale(1);
+            opacity: 1;
+        }
+
+        /* LEFT CURVE */
+        .slide.left {
+            transform: translateY(25px) rotateY(25deg) scale(.9);
+        }
+
+        /* RIGHT CURVE */
+        .slide.right {
+            transform: translateY(25px) rotateY(-25deg) scale(.9);
+        }
+
+        /* ================= IMAGE ================= */
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        /* ================= HOVER LAYER ================= */
+        .hover-layer {
+            position: absolute;
+            inset: 0;
+            background: rgba(120, 0, 0, .75);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity .5s ease;
+        }
+
+        .slide:hover .hover-layer {
+            opacity: 1;
+        }
+
+        /* TEXT */
+        .hover-layer h3 {
+            font-size: 26px;
+            color: #fff;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .hover-layer a {
+            background: #fff;
+            color: maroon;
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* ================= ARROWS ================= */
+        .arrow {
+            position: absolute;
+            bottom: 15px;
+            background: transparent;
+            border: 2px solid #000;
+            border-radius: 50%;
+            padding: 10px 14px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .arrow.left {
+            left: 47%;
+        }
+
+        .arrow.right {
+            right: 47%;
+        }
+
+        /* ================= MOBILE ================= */
+        @media(max-width: 768px) {
+            .slide {
+                min-width: 100%;
+                transform: none !important;
+                opacity: 1;
+            }
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+    <div class="project-slider">
+        <div class="slide-track">
+
+            <div class="slide">
+                <img src="http://rohitbuilder.rf.gd/wp-content/uploads/2025/12/Screenshot-2025-12-09-130142-1.png">
+                <div class="hover-layer">
+                    <h3>Sky Villa</h3>
+                    <a href="#">VIEW DETAILS</a>
+                </div>
+            </div>
+
+            <div class="slide">
+                <img src="http://rohitbuilder.rf.gd/wp-content/uploads/2025/12/Screenshot-2025-12-09-130157-1.png">
+                <div class="hover-layer">
+                    <h3>Western Woods</h3>
+                    <a href="#">KNOW MORE</a>
+                </div>
+            </div>
+
+            <div class="slide">
+                <img src="http://rohitbuilder.rf.gd/wp-content/uploads/2025/12/superia.jpg">
+                <div class="hover-layer">
+                    <h3>Superia</h3>
+                    <a href="#">READ MORE</a>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="arrow left">&#8592;</button>
+        <button class="arrow right">&#8594;</button>
+    </div>
+
+
+
+</body>
+
+<script>
+    const slides = document.querySelectorAll('.slide');
+    const track = document.querySelector('.slide-track');
+    const prev = document.querySelector('.arrow.left');
+    const next = document.querySelector('.arrow.right');
+
+    let index = 1;
+
+    function update() {
+        slides.forEach((s, i) => {
+            s.classList.remove('active', 'left', 'right');
+            if (i === index) s.classList.add('active');
+            if (i === index - 1) s.classList.add('left');
+            if (i === index + 1) s.classList.add('right');
+        });
+
+        const w = slides[0].offsetWidth + 30;
+        track.style.transform = `translateX(-${(index - 1) * w}px)`;
+    }
+
+    next.onclick = () => { if (index < slides.length - 1) { index++; update(); } };
+    prev.onclick = () => { if (index > 0) { index--; update(); } };
+
+    update();
+</script>
+
+
+</html>

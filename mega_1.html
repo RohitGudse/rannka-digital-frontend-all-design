@@ -1,0 +1,587 @@
+<!-- ===========================================================hot offer ====================================================================== -->
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #000000;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden !important;
+    }
+
+    /* Floating Animated Shapes */
+    .float-shape {
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        background: #b7ff00;
+        border-radius: 50%;
+        filter: blur(30px);
+        animation: moveShapes 10s infinite alternate ease-in-out;
+        z-index: 0;
+    }
+
+    .shape1 {
+        top: 10%;
+        left: 5%;
+    }
+
+    .shape2 {
+        top: 60%;
+        right: 5%;
+    }
+
+    .shape3 {
+        top: 40%;
+        left: 40%;
+    }
+
+    @keyframes moveShapes {
+        0% {
+            transform: translate(0, 0) scale(1);
+        }
+
+        100% {
+            transform: translate(40px, -40px) scale(1.2);
+        }
+    }
+
+    /* Main Section */
+    .offer-section {
+        text-align: center;
+        padding: 80px 5%;
+        position: relative;
+        z-index: 2;
+    }
+
+    .offer-section h2 {
+        font-size: 42px;
+        font-weight: 700;
+        color: #b7ff00;
+        margin-bottom: 12px;
+    }
+
+    .offer-section p {
+        max-width: 1050px;
+        margin: 0 auto 45px;
+        color: #b7ff00;
+        font-size: 22px;
+        line-height: 1.6;
+    }
+
+    /* Cards Layout */
+    .offer-container {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+        z-index: 5;
+        position: relative;
+    }
+
+    /* -------- SMALL CARD HERE -------- */
+    .offer-card {
+        background: rgba(255, 255, 255, 0.954);
+        backdrop-filter: blur(15px);
+        width: 250px;
+        /* SMALL WIDTH */
+        padding: 18px 18px;
+        /* SMALL PADDING */
+        border-radius: 28px;
+        box-shadow: 0 15px 40px #7f9448;
+        transition: 0.4s ease;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .offer-card::before {
+        content: "";
+        position: absolute;
+        top: -30px;
+        right: -80px;
+        width: 140px;
+        /* SMALLER BUBBLE */
+        height: 140px;
+        background: #7b953a69;
+        border-radius: 90%;
+        z-index: -1;
+        transition: 0.4s;
+    }
+
+    .offer-card:hover::before {
+        transform: scale(1.4);
+        background: #b7ff00;
+    }
+
+    .offer-card:hover {
+        transform: translateY(-12px) scale(1.03);
+        box-shadow: 0 25px 60px #bbff0f;
+    }
+
+    .offer-card h3 {
+        font-size: 20px;
+        /* SMALLER */
+        font-weight: 700;
+        color: #000;
+        margin-bottom: 10px;
+    }
+
+    .offer-card p {
+        font-size: 15px;
+        /* SMALLER */
+        color: #000;
+        line-height: 1.5;
+    }
+
+    /* Price Box */
+    .price-box {
+        margin: 18px 0;
+        background: #b7ff00;
+        padding: 12px;
+        border-radius: 10px;
+    }
+
+    .sale-price {
+        font-size: 16px;
+        /* SMALLER */
+        text-decoration: line-through;
+        color: #000;
+        margin-bottom: 5px;
+    }
+
+    .hot-price {
+        font-size: 20px;
+        /* SMALLER */
+        font-weight: 700;
+        color: #fff;
+    }
+
+    .read-btn {
+        margin-top: 10px;
+        display: inline-block;
+        color: #000;
+        font-size: 16px;
+        /* SMALLER */
+        font-weight: 900;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .read-btn:hover {
+        color: #0067c2;
+        letter-spacing: 1px;
+    }
+
+    /* View All Button */
+    .view-all {
+        margin-top: 50px;
+        display: inline-block;
+        padding: 14px 35px;
+        background: #b7ff00;
+        color: #000;
+        border-radius: 12px;
+        font-size: 20px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .view-all:hover {
+        background: #8eaa47e2;
+        transform: translateY(-5px);
+    }
+
+    /* Responsive – Tablets */
+    @media (max-width: 1024px) {
+        .offer-section h2 {
+            font-size: 36px;
+        }
+
+        .offer-section p {
+            font-size: 20px;
+        }
+    }
+
+    /* Large Phones */
+    @media (max-width: 768px) {
+        .offer-card {
+            width: 85%;
+            max-width: 260px;
+        }
+
+        .offer-card h3 {
+            font-size: 18px;
+        }
+
+        .offer-card p {
+            font-size: 14px;
+        }
+    }
+
+    /* Small Phones */
+    @media (max-width: 480px) {
+        .offer-card {
+            padding: 15px;
+            width: 92%;
+        }
+
+        .offer-card h3 {
+            font-size: 18px;
+        }
+
+        .offer-card p {
+            font-size: 13px;
+        }
+
+        .hot-price {
+            font-size: 18px;
+        }
+    }
+</style>
+
+<!-- Floating Shapes -->
+<div class="float-shape shape1"></div>
+<div class="float-shape shape2"></div>
+<div class="float-shape shape3"></div>
+
+<section class="offer-section">
+    <h2>🔥 Building Hot Deals & Sales Price</h2>
+    <p>Explore premium real-estate deals with massive discounts.
+        Choose from luxury apartments, office spaces, and villa plots — all available at unbeatable hot-offer prices!
+    </p>
+
+    <div class="offer-container">
+
+        <div class="offer-card">
+            <h3>Luxury 3BHK Apartment</h3>
+            <p>A premium 3BHK with modern interiors, balcony view, parking area and luxurious amenities for lifestyle.
+            </p>
+            <div class="price-box">
+                <div class="sale-price">₹1,20,00,000</div>
+                <div class="hot-price">Hot Offer: ₹95,00,000</div>
+            </div>
+            <a class="read-btn" href="http://rohitbuilder.rf.gd/luxury/">Read more →</a>
+        </div>
+
+        <div class="offer-card">
+            <h3>Commercial Office Space</h3>
+            <p>Ideal workspace for startups & businesses. Prime location, modern interiors and excellent connectivity.
+            </p>
+            <div class="price-box">
+                <div class="sale-price">₹2,50,00,000</div>
+                <div class="hot-price">Hot Offer: ₹1,95,00,000</div>
+            </div>
+            <a class="read-btn" href="http://rohitbuilder.rf.gd/commercial-office-space/">Read more →</a>
+        </div>
+
+        <div class="offer-card">
+            <h3>Premium Villa Plot</h3>
+            <p>Located in a gated community with premium facilities, wide roads, and guaranteed appreciation.</p>
+            <div class="price-box">
+                <div class="sale-price">₹85,00,000</div>
+                <div class="hot-price">Hot Offer: ₹65,00,000</div>
+            </div>
+            <a class="read-btn" href="http://rohitbuilder.rf.gd/commercial-office-space/">Read more →</a>
+        </div>
+
+    </div>
+
+    <a class="view-all" href="http://rohitbuilder.rf.gd/hot-offers/">View All Offers <br>
+     Hot Offer</a>
+</section>
+
+
+<!-- ===============================================================mega deal================================================================== -->
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #000000;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden !important;
+    }
+
+    /* Floating Animated Shapes */
+    .float-shape {
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        background: #b7ff00;
+        border-radius: 50%;
+        filter: blur(30px);
+        animation: moveShapes 10s infinite alternate ease-in-out;
+        z-index: 0;
+    }
+
+    .shape1 {
+        top: 10%;
+        left: 5%;
+    }
+
+    .shape2 {
+        top: 60%;
+        right: 5%;
+    }
+
+    .shape3 {
+        top: 40%;
+        left: 40%;
+    }
+
+    @keyframes moveShapes {
+        0% {
+            transform: translate(0, 0) scale(1);
+        }
+
+        100% {
+            transform: translate(40px, -40px) scale(1.2);
+        }
+    }
+
+    /* Main Section */
+    .offer-section {
+        text-align: center;
+        padding: 80px 5%;
+        position: relative;
+        z-index: 2;
+    }
+
+    .offer-section h2 {
+        font-size: 42px;
+        font-weight: 700;
+        color: #b7ff00;
+        margin-bottom: 12px;
+    }
+
+    .offer-section p {
+        max-width: 1050px;
+        margin: 0 auto 45px;
+        color: #b7ff00;
+        font-size: 22px;
+        line-height: 1.6;
+    }
+
+    /* Cards Layout */
+    .offer-container {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+        z-index: 5;
+        position: relative;
+    }
+
+    /* -------- SMALL CARD HERE -------- */
+    .offer-card {
+        background: rgba(255, 255, 255, 0.954);
+        backdrop-filter: blur(15px);
+        width: 250px;
+        /* SMALL WIDTH */
+        padding: 18px 18px;
+        /* SMALL PADDING */
+        border-radius: 28px;
+        box-shadow: 0 15px 40px #7f9448;
+        transition: 0.4s ease;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .offer-card::before {
+        content: "";
+        position: absolute;
+        top: -30px;
+        right: -80px;
+        width: 140px;
+        /* SMALLER BUBBLE */
+        height: 140px;
+        background: #7b953a69;
+        border-radius: 90%;
+        z-index: -1;
+        transition: 0.4s;
+    }
+
+    .offer-card:hover::before {
+        transform: scale(1.4);
+        background: #b7ff00;
+    }
+
+    .offer-card:hover {
+        transform: translateY(-12px) scale(1.03);
+        box-shadow: 0 25px 60px #bbff0f;
+    }
+
+    .offer-card h3 {
+        font-size: 20px;
+        /* SMALLER */
+        font-weight: 700;
+        color: #000;
+        margin-bottom: 10px;
+    }
+
+    .offer-card p {
+        font-size: 15px;
+        /* SMALLER */
+        color: #000;
+        line-height: 1.5;
+    }
+
+    /* Price Box */
+    .price-box {
+        margin: 18px 0;
+        background: #b7ff00;
+        padding: 12px;
+        border-radius: 10px;
+    }
+
+    .sale-price {
+        font-size: 16px;
+        /* SMALLER */
+        text-decoration: line-through;
+        color: #000;
+        margin-bottom: 5px;
+    }
+
+    .hot-price {
+        font-size: 20px;
+        /* SMALLER */
+        font-weight: 700;
+        color: #fff;
+    }
+
+    .read-btn {
+        margin-top: 10px;
+        display: inline-block;
+        color: #000;
+        font-size: 16px;
+        /* SMALLER */
+        font-weight: 900;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .read-btn:hover {
+        color: #0067c2;
+        letter-spacing: 1px;
+    }
+
+    /* View All Button */
+    .view-all {
+        margin-top: 50px;
+        display: inline-block;
+        padding: 14px 35px;
+        background: #b7ff00;
+        color: #000;
+        border-radius: 12px;
+        font-size: 20px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .view-all:hover {
+        background: #8eaa47e2;
+        transform: translateY(-5px);
+    }
+
+    /* Responsive – Tablets */
+    @media (max-width: 1024px) {
+        .offer-section h2 {
+            font-size: 36px;
+        }
+
+        .offer-section p {
+            font-size: 20px;
+        }
+    }
+
+    /* Large Phones */
+    @media (max-width: 768px) {
+        .offer-card {
+            width: 85%;
+            max-width: 260px;
+        }
+
+        .offer-card h3 {
+            font-size: 18px;
+        }
+
+        .offer-card p {
+            font-size: 14px;
+        }
+    }
+
+    /* Small Phones */
+    @media (max-width: 480px) {
+        .offer-card {
+            padding: 15px;
+            width: 92%;
+        }
+
+        .offer-card h3 {
+            font-size: 18px;
+        }
+
+        .offer-card p {
+            font-size: 13px;
+        }
+
+        .hot-price {
+            font-size: 18px;
+        }
+    }
+</style>
+
+<!-- Floating Shapes -->
+<div class="float-shape shape1"></div>
+<div class="float-shape shape2"></div>
+<div class="float-shape shape3"></div>
+
+<section class="offer-section">
+    <h2>🔥 Mega Building Deals — Limited Time Offer!</h2>
+    <p>This is the biggest building offer of the year!
+        Explore premium residential and commercial spaces with massive price drops, special festival offers, and
+        early-buyer benefits.
+    </p>
+
+    <div class="offer-container">
+
+        <div class="offer-card">
+            <h3>Skyline Elite Residences</h3>
+            <p>Perfect for families seeking luxury and comfort in a peaceful neighbourhood.
+            </p>
+            <div class="price-box">
+                <div class="sale-price">92,00,000</div>
+                <div class="hot-price">Hot Offer: ₹70,00,000</div>
+            </div>
+            <a class="read-btn" href="#">Read more →</a>
+        </div>
+
+        <div class="offer-card">
+            <h3>MetroPrime Corporate Hub</h3>
+            <p>Ideal for companies seeking a professional and future-ready workspace.
+            </p>
+            <div class="price-box">
+                <div class="sale-price">₹1,35,00,000</div>
+                <div class="hot-price">Hot Offer: ₹99,00,000</div>
+            </div>
+            <a class="read-btn" href="#">Read more →</a>
+        </div>
+
+        <div class="offer-card">
+            <h3>Royal Crest Estate</h3>
+            <p>Perfect for long-term investment or building a luxury family home.</p>
+            <div class="price-box">
+                <div class="sale-price">₹2,80,00,000</div>
+                <div class="hot-price">Hot Offer: ₹2,10,00,000</div>
+            </div>
+            <a class="read-btn" href="#">Read more →</a>
+        </div>
+
+    </div>
+
+    <a class="view-all" href="http://rohitbuilder.rf.gd/mega-deals/">View All Offers <br>
+    Mega Deals</a>
+</section>

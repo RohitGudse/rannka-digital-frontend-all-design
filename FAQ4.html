@@ -1,0 +1,217 @@
+<style>
+    /* Basic Reset */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif !important;
+    }
+
+    body {
+        background: #000000 !important;
+        color: #ffffff !important;
+        padding: 40px;
+    }
+
+    h1 {
+        text-align: center !important;
+        font-size: 4.5rem !important;
+        margin-bottom: 30px !important;
+        color: #ffffff !important;
+    }
+
+    /* Accordion Container */
+    .accordion {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    /* Accordion Item */
+    .accordion-item {
+        background: #111111 !important;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        transition: transform 0.3s ease;
+    }
+
+    .accordion-item:hover {
+        transform: translateY(-3px);
+    }
+
+    /* Accordion Header */
+    .accordion-header {
+        background: #a0c900 !important;
+        padding: 18px 25px;
+        cursor: pointer;
+        font-size: 1.1rem;
+        font-weight: 500;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background 0.3s ease;
+        color: #ffffff !important;
+    }
+
+    .accordion-header:hover {
+        background: #c8ff00 !important;
+    }
+
+    /* Icon */
+    .accordion-header .icon {
+        font-size: 1.3rem;
+        transition: transform 0.3s ease;
+        color: #ffffff !important;
+    }
+
+    .accordion-header.active .icon {
+        transform: rotate(180deg);
+    }
+
+    /* Accordion Body */
+    .accordion-body {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 25px;
+        background: #111111 !important;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+    }
+
+    .accordion-body p {
+        padding: 15px 0;
+        line-height: 1.6;
+        color: #ffffff !important;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+        body {
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 2rem !important;
+        }
+
+        .accordion-header {
+            padding: 15px 20px;
+            font-size: 1rem;
+        }
+
+        .accordion-body {
+            padding: 0 20px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        h1 {
+            font-size: 1.6rem !important;
+        }
+
+        .accordion-header {
+            padding: 12px 15px;
+            font-size: 0.95rem;
+        }
+
+        .accordion-body {
+            padding: 0 15px;
+        }
+    }
+</style>
+
+
+<h1>Skyline Elite Residences</h1>
+
+<div class="accordion">
+
+    <div class="accordion-item">
+        <div class="accordion-header">
+            Premium Villa Plot – Skyline Elite Residences
+            <span class="icon">+</span>
+        </div>
+        <div class="accordion-body">
+            <p>Perfect for families seeking luxury and comfort in a peaceful neighbourhood.
+                Enjoy spacious layouts, green surroundings, and a premium lifestyle designed
+                for modern living.</p>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">
+            Luxury Residential Villa Plots – Scenic View Facing
+            <span class="icon">+</span>
+        </div>
+        <div class="accordion-body">
+            <p>Experience breathtaking skyline views with beautifully planned villa plots.
+                A calm, secure, and nature-rich community ideal for premium living.</p>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">
+            Gated Community Villa Plots – Premium Lifestyle
+            <span class="icon">+</span>
+        </div>
+        <div class="accordion-body">
+            <p>A secure gated community offering spacious plots, wide roads, landscaped
+                parks, and top-tier amenities. A perfect choice for families who value
+                privacy and elegance.</p>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">
+            Elite Corner Villa Plots – High Appreciation Zone
+            <span class="icon">+</span>
+        </div>
+        <div class="accordion-body">
+            <p>Corner premium villa plots located in a rapidly developing zone, offering
+                excellent value appreciation. Ideal for future investment or luxury home
+                construction.</p>
+        </div>
+    </div>
+
+    <div class="accordion-item">
+        <div class="accordion-header">
+            Premium Green Zone Villa Plots – Luxury Living
+            <span class="icon">+</span>
+        </div>
+        <div class="accordion-body">
+            <p>Surrounded by lush greenery, these villa plots offer peaceful living with
+                modern infrastructure, easy connectivity, and a serene environment away
+                from city noise.</p>
+        </div>
+    </div>
+
+</div>
+
+
+<script>
+    const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+    accordionHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+            const currentlyActive = document.querySelector('.accordion-header.active');
+            if (currentlyActive && currentlyActive !== header) {
+                currentlyActive.classList.remove('active');
+                currentlyActive.nextElementSibling.style.maxHeight = 0;
+                currentlyActive.querySelector('.icon').textContent = '+';
+            }
+
+            header.classList.toggle('active');
+            const body = header.nextElementSibling;
+            if (header.classList.contains('active')) {
+                body.style.maxHeight = body.scrollHeight + 'px';
+                header.querySelector('.icon').textContent = '−';
+            } else {
+                body.style.maxHeight = 0;
+                header.querySelector('.icon').textContent = '+';
+            }
+        });
+    });
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,288 @@
+<style>
+    /* RESET */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif !important;
+    }
+
+    body {
+        background: #000 !important;
+        color: #fff !important;
+        overflow-x: hidden;
+    }
+
+    /* PAGE SECTION */
+    .property-page {
+        width: 100%;
+        padding: 70px 5%;
+        animation: fadeIn 1.5s ease;
+        position: relative;
+        color: #fff !important;
+    }
+
+    /* ENTRY ANIMATION */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* FIX WORDPRESS COLOR OVERRIDE */
+    .property-page * {
+        color: #fff !important;
+    }
+
+    /* FLOAT GLOW */
+    .property-page::before {
+        content: "";
+        position: absolute;
+        top: -200px;
+        left: 50%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, #b3ff00 0%, transparent 70%) !important;
+        filter: blur(120px);
+        transform: translateX(-50%);
+        z-index: -1;
+        animation: floatGlow 6s infinite alternate ease-in-out;
+    }
+
+    @keyframes floatGlow {
+        from {
+            transform: translateX(-50%) translateY(20px);
+        }
+
+        to {
+            transform: translateX(-50%) translateY(-20px);
+        }
+    }
+
+    /* HOT OFFER */
+    .hot-offer {
+        padding: 14px 30px;
+        background: linear-gradient(45deg, #b3ff00, #2b4400) !important;
+        color: #fff !important;
+        font-weight: 800;
+        font-size: 22px;
+        width: fit-content;
+        margin: 0 auto 40px auto;
+        border-radius: 40px;
+        animation: pulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+        from {
+            transform: scale(1);
+            box-shadow: 0 0 10px #b3ff00;
+        }
+
+        to {
+            transform: scale(1.08);
+            box-shadow: 0 0 25px #b3ff00;
+        }
+    }
+
+    /* HEADING */
+    .property-title {
+        text-align: center;
+        font-size: 55px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        margin-bottom: 10px;
+    }
+
+    .property-subtitle {
+        text-align: center;
+        font-size: 25px;
+        margin-bottom: 50px;
+        color: #d7d7d7 !important;
+    }
+
+    /* GALLERY */
+    .image-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-bottom: 50px;
+        perspective: 1000px;
+    }
+
+    .img-box {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        transform-style: preserve-3d;
+        transition: transform .5s ease, box-shadow .5s ease;
+        background: #000 !important;
+    }
+
+    .img-box img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+        border-radius: 20px;
+    }
+
+    .img-box:hover {
+        transform: rotateY(14deg) rotateX(8deg) scale(1.05);
+        box-shadow: 0 20px 35px rgba(179, 255, 0, 0.4);
+    }
+
+    .img-box::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 70%;
+        height: 80%;
+        background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.3), transparent) !important;
+        transform: translateX(-100%);
+        transition: 0.6s;
+    }
+
+    .img-box:hover::after {
+        transform: translateX(100%);
+    }
+
+    /* DETAILS */
+    .details-box {
+        background: #111 !important;
+        padding: 35px;
+        border-radius: 15px;
+        border: 1px solid #2a2a2a !important;
+        margin-bottom: 30px;
+        box-shadow: 0 0 15px rgba(179, 255, 0, 0.15) !important;
+        transition: 0.4s ease;
+    }
+
+    .details-box:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 0 25px rgba(179, 255, 0, 0.35) !important;
+    }
+
+    .details-box h3 {
+        font-size: 40px;
+        color: #b3ff00 !important;
+        margin-bottom: 15px;
+    }
+
+    .details-box p,
+    .details-box ul {
+        font-size: 20px;
+        color: #ddd !important;
+        line-height: 1.8;
+    }
+
+    /* CTA */
+    .checkout-btn {
+        display: block;
+        text-align: center;
+        margin: 40px auto;
+        padding: 15px 45px;
+        background: linear-gradient(45deg, #b3ff00, #00ffa2) !important;
+        color: #000 !important;
+        border-radius: 50px;
+        font-size: 22px;
+        text-decoration: none !important;
+        font-weight: 800;
+        transition: .4s;
+    }
+
+    .checkout-btn:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 0 25px #b3ff00 !important;
+    }
+
+    /* MOBILE */
+    @media(max-width:600px) {
+        .property-title {
+            font-size: 32px;
+        }
+
+        .details-box h3 {
+            font-size: 30px;
+        }
+
+        .checkout-btn {
+            width: 90%;
+            font-size: 18px;
+        }
+    }
+</style>
+
+<div class="property-page">
+
+    <div class="hot-offer">🔥 Mega Corporate Deal – Limited Time!</div>
+
+    <h1 class="property-title">Premium Commercial Office Space</h1>
+    <p class="property-subtitle">Fully Furnished • Prime Business Hub • Corporate Amenities</p>
+
+    <!-- 3D GALLERY -->
+    <div class="image-gallery">
+        <div class="img-box">
+            <img src="https://i.pinimg.com/1200x/8d/a1/b4/8da1b48bef299fbfab7562a1e548851e.jpg">
+        </div>
+        <div class="img-box">
+            <img src="https://i.pinimg.com/736x/07/e0/fe/07e0fef41804ff9e04d222e698ae59ab.jpg">
+        </div>
+        <div class="img-box">
+            <img src="https://i.pinimg.com/736x/32/c1/06/32c106f1e721bf7ee7aae3979fedeb16.jpg">
+        </div>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div class="details-box">
+        <h3>✨ Overview</h3>
+        <p>
+            A modern commercial office space designed to elevate your business identity.
+            Perfect for startups, IT companies, corporate firms, and financial institutions.
+        </p>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="details-box">
+        <h3>🏢 Key Features</h3>
+        <ul>
+            <li>Fully Furnished Workstations</li>
+            <li>Elegant Reception Area</li>
+            <li>Glass Cabin Executive Offices</li>
+            <li>Conference & Meeting Rooms</li>
+            <li>High-Speed Internet Infrastructure</li>
+            <li>Central AC & Power Backup</li>
+            <li>Reserved Car Parking Spaces</li>
+            <li>24×7 Security + Biometric Access</li>
+        </ul>
+    </div>
+
+    <!-- PRICE -->
+    <div class="details-box">
+        <h3>💰 Exclusive Corporate Price</h3>
+        <p>
+            <strong style="color:#b3ff00;font-size:26px;">₹ 55,000 / Month</strong><br>
+            (Fully Furnished – Limited Period Offer)
+        </p>
+        <p>Lease Options • Custom Interior Options Available</p>
+    </div>
+
+    <!-- LOCATION -->
+    <div class="details-box">
+        <h3>📍 Prime Business Location</h3>
+        <p>
+            Situated in a top commercial zone with immediate access to metro,
+            corporate parks, banks, restaurants, and transport connectivity.
+        </p>
+    </div>
+
+    <!-- CTA -->
+    <a href="#" class="checkout-btn">Book Office Space Now</a>
+
+</div>

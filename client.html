@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amenities Animation</title>
+
+    <style>
+        .amenities-title {
+            text-align: center;
+            font-size: 46px;
+            margin: 40px 0 20px;
+            color: #ffd369;
+        }
+
+        .amenities-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 20px 0 60px;
+        }
+
+        .amenity-card {
+            height: 350px;
+            perspective: 1000px;
+        }
+
+        .card-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.9s;
+        }
+
+        .amenity-card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            backface-visibility: hidden;
+        }
+
+        .card-front {
+            background: linear-gradient(145deg, #1c1c1c, #000);
+            border: 1px solid #ffd369;
+        }
+
+        .card-front img {
+            width: 300px;
+            filter: drop-shadow(0 0 6px #957a34);
+            animation: iconGlow 3s infinite ease-in-out;
+        }
+
+        @keyframes iconGlow {
+            0% {
+                filter: drop-shadow(0 0 4px #ffd369);
+            }
+
+            50% {
+                filter: drop-shadow(0 0 12px #ffd369);
+            }
+
+            100% {
+                filter: drop-shadow(0 0 4px #ffd369);
+            }
+        }
+
+        .card-back {
+            background: rgba(255, 255, 255, 0.07);
+            border: 2px solid #ffd369;
+            transform: rotateY(180deg);
+            text-align: center;
+        }
+
+        .card-back h2 {
+            font-size: 24px;
+            color: #ffd369;
+            margin-bottom: 10px;
+        }
+
+        .card-back p {
+            font-size: 18px;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 class="amenities-title">🏢 Building Amenities</h1>
+
+    <div class="amenities-container">
+
+        <div class="amenity-card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="https://i.pinimg.com/1200x/35/8f/9a/358f9a8d1143cd62b9dc1c5fc51965a9.jpg">
+                </div>
+                <div class="card-back">
+                    <h2>State City Skyline</h2>
+                    <p>₹ 2,65,00,000 Only</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="amenity-card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="https://i.pinimg.com/1200x/5b/41/41/5b41410cb22785705e72613d94318cc7.jpg">
+                </div>
+                <div class="card-back">
+                    <h2>City Crown Residency – Ultra Luxury 4BHK Apartment</h2>
+                    <p>₹ 1,42,00,000 Only</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="amenity-card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="https://i.pinimg.com/1200x/ac/af/fa/acaffa04206fb393de5f658e4e7aa5bf.jpg">
+                </div>
+                <div class="card-back">
+                    <h2>Royal Crest Apartments – 2.5BHK Smart Home</h2>
+                    <p>₹ 86,20,000 Only</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="amenity-card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="https://i.pinimg.com/736x/51/95/a0/5195a0c4230927907150852fdb04dbbb.jpg">
+                </div>
+                <div class="card-back">
+                    <h2>Ocean Pearl Tower – Premium 1BHK Apartment</h2>
+                    <p>₹ 48,30,000 Only</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="amenity-card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="https://i.pinimg.com/736x/51/95/a0/5195a0c4230927907150852fdb04dbbb.jpg">
+                </div>
+                <div class="card-back">
+                    <h2>Green Valley Residency – Luxury 3BHK Apartment</h2>
+                    <p>₹ 94,80,000 Only</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="amenity-card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <img src="https://i.pinimg.com/736x/2a/ad/08/2aad0866b0cc51522440e7e32c0ae9e9.jpg">
+                </div>
+                <div class="card-back">
+                    <h2>Skyline Heights – Premium 2BHK Apartment</h2>
+                    <p>₹ 72,50,000 Only</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Villa Plot Offers</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif !important;
+        }
+
+        body {
+            background: #000000 !important;
+            color: #ffffff !important;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center !important;
+            font-size: 4.5rem !important;
+            margin-bottom: 30px !important;
+            color: #ffffff !important;
+        }
+
+        /* Accordion Container */
+        .accordion {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Accordion Item */
+        .accordion-item {
+            background: #111111 !important;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Accordion Header */
+        .accordion-header {
+            background: #a0c900 !important;
+            padding: 18px 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+            color: #ffffff !important;
+        }
+
+        .accordion-header:hover {
+            background: #c8ff00 !important;
+        }
+
+        /* Icon */
+        .accordion-header .icon {
+            font-size: 1.3rem;
+            transition: transform 0.3s ease;
+            color: #ffffff !important;
+        }
+
+        .accordion-header.active .icon {
+            transform: rotate(180deg);
+        }
+
+        /* Accordion Body */
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 25px;
+            background: #111111 !important;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .accordion-body p {
+            padding: 15px 0;
+            line-height: 1.6;
+            color: #ffffff !important;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2rem !important;
+            }
+
+            .accordion-header {
+                padding: 15px 20px;
+                font-size: 1rem;
+            }
+
+            .accordion-body {
+                padding: 0 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.6rem !important;
+            }
+
+            .accordion-header {
+                padding: 12px 15px;
+                font-size: 0.95rem;
+            }
+
+            .accordion-body {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Premium Villa Plot Offers</h1>
+
+    <div class="accordion">
+
+        <!-- 1 -->
+        <div class="accordion-item">
+            <div class="accordion-header">
+                Premium Villa Plot – Gated Community
+                <span class="icon">+</span>
+            </div>
+            <div class="accordion-body">
+                <p>Choose your dream villa plot inside a secured gated community with wide roads, landscaped gardens, 24×7 security, and peaceful surroundings. Perfect location for luxury living.</p>
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="accordion-item">
+            <div class="accordion-header">
+                Lake-View Villa Plots – Scenic & Serene
+                <span class="icon">+</span>
+            </div>
+            <div class="accordion-body">
+                <p>Beautiful lake-view villa plots offering stunning natural surroundings. Ideal for those seeking a peaceful lifestyle with premium amenities and high future appreciation.</p>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="accordion-item">
+            <div class="accordion-header">
+                Budget-Friendly Villa Plots – Prime Connectivity
+                <span class="icon">+</span>
+            </div>
+            <div class="accordion-body">
+                <p>Affordable villa plots located near schools, hospitals, markets, and major highways. A perfect choice for families looking for value with excellent connectivity.</p>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="accordion-item">
+            <div class="accordion-header">
+                Large Villa Plot – Ideal for Luxury Construction
+                <span class="icon">+</span>
+            </div>
+            <div class="accordion-body">
+                <p>Spacious villa plots designed for premium developments. Build a luxurious villa with garden space, parking, and modern architecture in a high-value location.</p>
+            </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="accordion-item">
+            <div class="accordion-header">
+                Resort-Style Villa Plots – Exclusive Amenities
+                <span class="icon">+</span>
+            </div>
+            <div class="accordion-body">
+                <p>Enjoy resort-like living with clubhouse, swimming pool, jogging tracks, kids play area, and lush green spaces. Ideal for weekend homes and investment.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const currentlyActive = document.querySelector('.accordion-header.active');
+                if (currentlyActive && currentlyActive !== header) {
+                    currentlyActive.classList.remove('active');
+                    currentlyActive.nextElementSibling.style.maxHeight = 0;
+                    currentlyActive.querySelector('.icon').textContent = '+';
+                }
+
+                header.classList.toggle('active');
+                const body = header.nextElementSibling;
+                if (header.classList.contains('active')) {
+                    body.style.maxHeight = body.scrollHeight + 'px';
+                    header.querySelector('.icon').textContent = '−';
+                } else {
+                    body.style.maxHeight = 0;
+                    header.querySelector('.icon').textContent = '+';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

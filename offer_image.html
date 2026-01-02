@@ -1,0 +1,212 @@
+<style>
+    /* STOP RIGHT-LEFT PAGE MOVING */
+    body, html {
+        overflow-x: hidden !important;
+    }
+
+    /* MAIN SECTION */
+    .luxury-section {
+        width: 100%;
+        padding: 80px 5%;
+        background: #000000;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* FLOATING RUNNING SHAPES (Right ➝ Left) */
+    .floating-shape {
+        position: absolute;
+        background: #ffffff;
+        opacity: 10;
+        filter: blur(5px);
+        border-radius: 50%;
+        animation: moveLeft 14s linear infinite;
+    }
+
+    @keyframes moveLeft {
+        0% { transform: translateX(120vw); }
+        100% { transform: translateX(-120vw); }
+    }
+
+    /* 10 Different Shapes */
+    .shape1 { width: 80px; height: 80px; top: 5%; animation-duration: 18s; }
+    .shape2 { width: 50px; height: 50px; top: 18%; animation-duration: 16s; }
+    .shape3 { width: 110px; height: 110px; top: 32%; animation-duration: 20s; }
+    .shape4 { width: 40px; height: 40px; top: 45%; animation-duration: 13s; }
+    .shape5 { width: 90px; height: 90px; top: 60%; animation-duration: 22s; }
+    .shape6 { width: 35px; height: 35px; top: 72%; animation-duration: 12s; }
+    .shape7 { width: 130px; height: 130px; top: 20%; animation-duration: 25s; }
+    .shape8 { width: 55px; height: 55px; top: 40%; animation-duration: 14s; }
+    .shape9 { width: 70px; height: 70px; top: 70%; animation-duration: 19s; }
+    .shape10 { width: 45px; height: 45px; top: 85%; animation-duration: 11s; }
+
+    /* LAYOUT */
+    .luxury-container {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 40px;
+        max-width: 1200px;
+        margin: auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* IMAGE AREA */
+    .luxury-images {
+        position: relative;
+        flex: 1 1 45%;
+        min-width: 300px;
+    }
+
+    .img-main {
+        width: 100%;
+        border-radius: 12px;
+        animation: floatMain 6s ease-in-out infinite;
+        transition: 0.5s ease;
+    }
+
+    @keyframes floatMain {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-12px); }
+        100% { transform: translateY(0px); }
+    }
+
+    .img-main:hover { transform: scale(1.03); }
+
+    .img-overlay {
+        width: 70%;
+        position: absolute;
+        bottom: -40px;
+        left: 40px;
+        border-radius: 10px;
+        box-shadow: 0 20px 40px rgba(255, 255, 255, 0.4);
+        border: 5px solid #b7ff00;
+        animation: floatOverlay 7s ease-in-out infinite;
+        transition: 0.5s ease;
+    }
+
+    @keyframes floatOverlay {
+        0% { transform: translate(0,0) rotate(0deg); }
+        50% { transform: translate(10px,5px) rotate(1deg); }
+        100% { transform: translate(0,0) rotate(0deg); }
+    }
+
+    .img-overlay:hover { transform: scale(1.08) rotate(2deg); }
+
+    /* TEXT AREA */
+    .luxury-content {
+        flex: 1 1 50%;
+        min-width: 300px;
+        color: #fff;
+    }
+
+    .small-title {
+        letter-spacing: 3px;
+        font-size: 32px;
+        color: #b7ff00;
+        font-weight: 600;
+    }
+
+    .main-title {
+        font-size: 32px;
+        font-weight: 700;
+        margin: 15px 0;
+    }
+
+    .description {
+        font-size: 18px;
+        line-height: 1.6;
+        margin-bottom: 25px;
+    }
+
+    .features-lists {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+
+    .features-lists h3 {
+        font-size: 16px;
+        width: 48%;
+        margin: 5px 0;
+    }
+
+    .btn-learn {
+        background: #b7ff00;
+        color: #000;
+        padding: 15px 35px;
+        border-radius: 40px;
+        display: inline-block;
+        font-weight: bold;
+        transition: 0.3s;
+        text-decoration: none;
+    }
+
+    .btn-learn:hover {
+        background: #fff;
+        color: #000;
+    }
+
+    /* RESPONSIVE MOBILE FIXES */
+    @media (max-width: 768px) {
+        .luxury-section { padding: 60px 4%; }
+
+        .small-title { font-size: 26px; }
+        .main-title { font-size: 28px; }
+
+        .img-overlay {
+            width: 60%;
+            left: 20px;
+            bottom: -25px;
+        }
+
+        .floating-shape {
+            opacity: 0.10;
+            filter: blur(6px);
+        }
+    }
+</style>
+
+<section class="luxury-section">
+
+    <!-- 10 Floating Running Shapes -->
+    <div class="floating-shape shape1"></div>
+    <div class="floating-shape shape2"></div>
+    <div class="floating-shape shape3"></div>
+    <div class="floating-shape shape4"></div>
+    <div class="floating-shape shape5"></div>
+    <div class="floating-shape shape6"></div>
+    <div class="floating-shape shape7"></div>
+    <div class="floating-shape shape8"></div>
+    <div class="floating-shape shape9"></div>
+    <div class="floating-shape shape10"></div>
+
+    <div class="luxury-container">
+        
+        <div class="luxury-images">
+            <img src="https://i.pinimg.com/1200x/2b/76/cc/2b76cc89c6c9553288e83f48495a5357.jpg" class="img-main">
+            <img src="https://i.pinimg.com/736x/38/a6/9e/38a69e8cbe06252a4e9ebdc6abce9ec8.jpg" class="img-overlay">
+        </div>
+
+        <div class="luxury-content">
+            <p class="small-title">RELAX IN ULTIMATE COMFORT</p>
+            <h2 class="main-title">Experience Exceptional Comfort And Service During Your Stay</h2>
+
+            <p class="description">
+                Nulla mauris eros Integer donec ultricies efficitur quam. Curabitur volutpat vehicula faucibus erat.
+            </p>
+
+            <div class="features-lists">
+                <h3>• Duiplia faucibus plane hac</h3>
+                <h3>• Proin egestas dictum netus</h3>
+                <h3>• Ultrices tellus imperdiet nisi</h3>
+                <h3>• Lobortis sem dictum mauris</h3>
+            </div>
+
+            <a href="#" class="btn-learn">More About Us</a>
+        </div>
+
+    </div>
+</section>

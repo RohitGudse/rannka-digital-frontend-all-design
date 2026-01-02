@@ -1,0 +1,196 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sidebar Only</title>
+    <style>
+        body {
+            background: #ffffff;
+            font-family: "Poppins", sans-serif;
+            padding: 20px;
+        }
+
+        /* SIDEBAR DESIGN */
+        .sidebar {
+            width: 300px;
+            position: sticky;
+            top: 20px;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 15px;
+            font-size: 22px;
+            font-weight: 700;
+            color: #000000;
+        }
+
+        .sidebar a.article-link {
+            display: block;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            background: #000000;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s ease;
+            border: 1px solid #e6e6e6;
+        }
+
+        .sidebar a.article-link i {
+            margin-right: 6px;
+            color: #ffffff;
+        }
+
+        .sidebar a.article-link:hover {
+            background: #d40000;
+            color: #fff;
+            padding-left: 18px;
+            border-color: #d40000;
+            box-shadow: 0 4px 10px rgba(212, 0, 0, 0.35);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h3>More Articles</h3>
+        <a href="top-temples.html" class="article-link"><i>➤</i> Top Temples in Gujarat</a>
+        <a href="kutch-travel.html" class="article-link"><i>➤</i> Kutch Travel Guide</a>
+        <a href="heritage-sites.html" class="article-link"><i>➤</i> Famous Heritage Sites</a>
+        <a href="gujarat-food.html" class="article-link"><i>➤</i> Best Foods of Gujarat</a>
+        <a href="festival-guide.html" class="article-link"><i>➤</i> Festival Experiences</a>
+    </div>
+
+</body>
+</html> -->
+
+
+<!-- ================================================================================================================================================ -->
+
+<div class="social-section-wrapper">
+    <h2 class="social-heading">Stay Connected</h2>
+    <div class="social-cards">
+        <div class="card facebook">
+            <i class="fab fa-facebook-f"></i>
+            <h3>23.5k Followers</h3>
+            <a href="https://www.facebook.com/rannkadigital/"><p>link</p></a>
+        </div>
+        <div class="card x">
+            <i class="fab fa-x-twitter"></i>
+            <h3>6.9k Followers</h3>
+            <a href="https://x.com/digitalranka?lang=en/"><p>link</p></a>
+        </div>
+        <div class="card instagram">
+            <i class="fab fa-instagram"></i>
+            <h3>5.6k Followers</h3>
+              <a href="https://www.instagram.com/rannka.digital//"><p>link</p></a>
+        </div>
+        <div class="card linkedin">
+            <i class="fab fa-linkedin-in"></i>
+            <h3>4.3k Followers</h3>
+              <a href="https://www.linkedin.com/company/rannka-digital/posts/?feedView=all/"><p>link</p></a>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Wrapper to avoid theme conflicts */
+.social-section-wrapper {
+    max-width: 1200px;
+    margin: 50px auto;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Heading with background image */
+.social-heading {
+    display: inline-block;
+    padding: 20px 40px;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 2rem;
+    background: url(https://i.pinimg.com/736x/de/69/a7/de69a7dada373ca1acf4115565ce95a7.jpg) center/cover no-repeat;
+    border-radius: 10px;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+/* Optional: before/after slashes */
+.social-heading::before,
+.social-heading::after {
+    content: '/';
+    color: #ff4d4d;
+    margin: 0 10px;
+}
+
+/* Social cards grid */
+.social-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+/* Card styling */
+.card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Icon styling */
+.card i {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 10px;
+    color: #555;
+    transition: color 0.3s;
+}
+
+.card:hover i {
+    color: #ff4d4d;
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.card p {
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* Social colors */
+.facebook i { color: #3b5998; }
+.x i { color: #1DA1F2; }
+.instagram i { color: #C13584; }
+.linkedin i { color: #0077B5; }
+
+.card:hover.facebook i { color: #2d4373; }
+.card:hover.x i { color: #0d8ddb; }
+.card:hover.instagram i { color: #a02a68; }
+.card:hover.linkedin i { color: #005582; }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .social-heading {
+        font-size: 1.5rem;
+        padding: 15px 25px;
+    }
+}
+</style>
+
+<!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">

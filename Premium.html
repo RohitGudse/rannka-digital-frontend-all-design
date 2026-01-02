@@ -1,0 +1,291 @@
+<style>
+    /* RESET */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif !important;
+    }
+
+    body {
+        background: #000 !important;
+        color: #fff !important;
+        overflow-x: hidden;
+    }
+
+    /* PAGE SECTION */
+    .property-page {
+        width: 100%;
+        padding: 70px 5%;
+        animation: fadeIn 1.5s ease;
+        position: relative;
+        color: #fff !important;
+    }
+
+    /* ENTRY ANIMATION */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* FIX WORDPRESS COLOR OVERRIDE */
+    .property-page * {
+        color: #fff !important;
+    }
+
+    /* FLOAT GLOW */
+    .property-page::before {
+        content: "";
+        position: absolute;
+        top: -200px;
+        left: 50%;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, #b3ff00 0%, transparent 70%) !important;
+        filter: blur(120px);
+        transform: translateX(-50%);
+        z-index: -1;
+        animation: floatGlow 6s infinite alternate ease-in-out;
+    }
+
+    @keyframes floatGlow {
+        from {
+            transform: translateX(-50%) translateY(20px);
+        }
+
+        to {
+            transform: translateX(-50%) translateY(-20px);
+        }
+    }
+
+    /* HOT OFFER */
+    .hot-offer {
+        padding: 14px 30px;
+        background: linear-gradient(45deg, #b3ff00, #2b4400) !important;
+        color: #fff !important;
+        font-weight: 800;
+        font-size: 22px;
+        width: fit-content;
+        margin: 0 auto 40px auto;
+        border-radius: 40px;
+        animation: pulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+        from {
+            transform: scale(1);
+            box-shadow: 0 0 10px #b3ff00;
+        }
+
+        to {
+            transform: scale(1.08);
+            box-shadow: 0 0 25px #b3ff00;
+        }
+    }
+
+    /* HEADING */
+    .property-title {
+        text-align: center;
+        font-size: 55px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        margin-bottom: 10px;
+    }
+
+    .property-subtitle {
+        text-align: center;
+        font-size: 25px;
+        margin-bottom: 50px;
+        color: #d7d7d7 !important;
+    }
+
+    /* GALLERY */
+    .image-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-bottom: 50px;
+        perspective: 1000px;
+    }
+
+    .img-box {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        transform-style: preserve-3d;
+        transition: transform .5s ease, box-shadow .5s ease;
+        background: #000 !important;
+    }
+
+    .img-box img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+        border-radius: 20px;
+    }
+
+    .img-box:hover {
+        transform: rotateY(14deg) rotateX(8deg) scale(1.05);
+        box-shadow: 0 20px 35px rgba(179, 255, 0, 0.4);
+    }
+
+    .img-box::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 70%;
+        height: 80%;
+        background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.3), transparent) !important;
+        transform: translateX(-100%);
+        transition: 0.6s;
+    }
+
+    .img-box:hover::after {
+        transform: translateX(100%);
+    }
+
+    /* DETAILS */
+    .details-box {
+        background: #111 !important;
+        padding: 35px;
+        border-radius: 15px;
+        border: 1px solid #2a2a2a !important;
+        margin-bottom: 30px;
+        box-shadow: 0 0 15px rgba(179, 255, 0, 0.15) !important;
+        transition: 0.4s ease;
+    }
+
+    .details-box:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 0 25px rgba(179, 255, 0, 0.35) !important;
+    }
+
+    .details-box h3 {
+        font-size: 40px;
+        color: #b3ff00 !important;
+        margin-bottom: 15px;
+    }
+
+    .details-box p,
+    .details-box ul {
+        font-size: 20px;
+        color: #ddd !important;
+        line-height: 1.8;
+    }
+
+    /* CTA */
+    .checkout-btn {
+        display: block;
+        text-align: center;
+        margin: 40px auto;
+        padding: 15px 45px;
+        background: linear-gradient(45deg, #b3ff00, #00ffa2) !important;
+        color: #000 !important;
+        border-radius: 50px;
+        font-size: 22px;
+        text-decoration: none !important;
+        font-weight: 800;
+        transition: .4s;
+    }
+
+    .checkout-btn:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 0 25px #b3ff00 !important;
+    }
+
+    /* MOBILE */
+    @media(max-width:600px) {
+        .property-title {
+            font-size: 32px;
+        }
+
+        .details-box h3 {
+            font-size: 30px;
+        }
+
+        .checkout-btn {
+            width: 90%;
+            font-size: 18px;
+        }
+    }
+</style>
+
+<div class="property-page">
+
+    <!-- 🔥 HOT OFFER TEXT -->
+    <div class="hot-offer">🔥 Premium Villa Plot</div>
+
+    <h1 class="property-title">Premium Villa Plot</h1>
+    <p class="property-subtitle">Gated Community • Luxury Living • High Appreciation Zone</p>
+
+    <!-- 3D GALLERY -->
+    <div class="image-gallery">
+        <div class="img-box">
+            <img src="https://i.pinimg.com/736x/b6/81/be/b681be923ce507717609721d962bf859.jpg">
+        </div>
+        <div class="img-box">
+            <img src="https://i.pinimg.com/1200x/84/5f/ee/845fee27f6e2ebd2ca29358dc6b26dce.jpg">
+        </div>
+        <div class="img-box">
+            <img src="https://i.pinimg.com/736x/2a/9a/54/2a9a54a884b07027ced8e155e15fa302.jpg">
+        </div>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div class="details-box">
+        <h3>✨ Overview</h3>
+        <p>
+            A premium villa plot in an exclusive gated township designed for luxurious living.
+            Surrounded by greenery, wide roads, and modern infrastructure, this plot offers the perfect foundation
+            for building your dream villa with complete peace and privacy.
+        </p>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="details-box">
+        <h3>🏡 Key Features</h3>
+        <ul>
+            <li>Premium gated community with security</li>
+            <li>60ft & 40ft wide internal roads</li>
+            <li>Underground electricity cabling</li>
+            <li>24×7 CCTV surveillance</li>
+            <li>Water connection + proper drainage system</li>
+            <li>Fully developed layout with streetlights</li>
+            <li>Children’s park & jogging tracks</li>
+            <li>Clubhouse & fitness zone</li>
+            <li>100% clear title & government approved</li>
+        </ul>
+    </div>
+
+    <!-- PRICE -->
+    <div class="details-box">
+        <h3>💰 Premium Pricing</h3>
+        <p>
+            <strong style="color:#b3ff00;font-size:26px;">₹ 1,999 / Sq.ft</strong><br>
+            (Introductory price — Limited time only)
+        </p>
+        <p>Available Plot Sizes: 1000, 1500, 2000, 2400 Sq.ft • Custom sizes available on request</p>
+    </div>
+
+    <!-- LOCATION -->
+    <div class="details-box">
+        <h3>📍 Prime Location Advantage</h3>
+        <p>
+            Strategically located in a rapidly growing residential zone with excellent connectivity to schools,
+            markets, hospitals, IT parks, and highways. Peaceful, pollution-free, and perfect for premium living.
+        </p>
+    </div>
+
+    <!-- CTA -->
+    <a href="#" class="checkout-btn">Book Your Villa Plot Now</a>
+
+</div>

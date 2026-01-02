@@ -1,0 +1,200 @@
+<style>
+/* WRAPPER */
+.wrapper {
+    position: relative;
+    padding-top: 60px;
+    overflow: hidden;
+}
+
+/* BACKGROUND TEXT */
+.bg-text {
+    position: absolute;
+    font-size: 150px;
+    font-weight: 800;
+    color: rgb(69, 68, 68) !important;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    letter-spacing: 10px;
+    text-transform: uppercase;
+    z-index: 0;
+    width: 100%;
+    text-align: center;
+}
+
+/* MAIN HEADING */
+.main-heading {
+    font-size: 60px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 40px;
+    z-index: 5;
+    position: relative;
+    color: #ffffff !important;
+}
+
+/* SERVICE SECTION */
+.service-section {
+    padding: 50px 8%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    position: relative;
+    z-index: 5;
+}
+
+/* LEFT BOX */
+.service-box {
+    background: #000000;
+    padding: 30px;
+    border-radius: 10px;
+    width: 48%;
+    border: 1px solid #111;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #fff !important;
+}
+
+.service-box h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: #ffffff !important;
+}
+
+.service-box p,
+.service-box ul li {
+    color: #ffffff !important;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* BUTTON */
+.service-btn {
+    background: #c6ff31;
+    padding: 10px 16px;
+    display: inline-block;
+    color: #000 !important;
+    font-weight: 700;
+    border-radius: 10px;
+    text-decoration: none !important;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.service-btn:hover {
+    transform: translateY(-3px);
+}
+
+/* IMAGE SECTION */
+.service-image {
+    width: 48%;
+    position: relative;
+    perspective: 800px;
+}
+
+.service-image img {
+    width: 100%;
+    border-radius: 12px;
+    transform: rotate(6deg);
+    transition: 0.6s ease;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+}
+
+.service-image:hover img {
+    transform: rotate(3deg) translateX(15px) translateY(-5px);
+    box-shadow: 0 40px 70px rgba(0, 0, 0, 0.6);
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width: 992px) {
+    .main-heading {
+        font-size: 45px;
+    }
+    .bg-text {
+        font-size: 120px;
+        top: 2%;
+    }
+}
+
+@media(max-width: 768px) {
+
+    .service-section {
+        flex-direction: column;
+        text-align: center;
+        gap: 35px;
+    }
+
+    .service-box,
+    .service-image {
+        width: 100%;
+    }
+
+    .service-image img {
+        transform: none;
+    }
+
+    .main-heading {
+        font-size: 38px;
+    }
+
+    .bg-text {
+        font-size: 80px !important;
+        top: 1%;
+        opacity: 0.12;
+    }
+}
+</style>
+
+<div class="wrapper">
+
+    <div class="bg-text">CREATIVE</div>
+
+    <h1 class="main-heading">Our Professional Services</h1>
+
+    <!-- SECTION 1 -->
+    <section class="service-section">
+        <div class="service-box">
+            <h2>Corporate Video</h2>
+            <p>Elevate your brand with professional corporate videos.</p>
+
+            <ul>
+                <li>Clear and engaging messaging</li>
+                <li>High-end production quality</li>
+                <li>Showcase company culture & values</li>
+            </ul>
+
+            <a href="#" class="service-btn">Explore Now →</a>
+        </div>
+
+        <div class="service-image">
+            <img src="https://i.pinimg.com/736x/2e/44/af/2e44aff130658e45a10258310c93ffc7.jpg" alt="Corporate Video">
+        </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <div class="bg-text" style="top: 105%;">INNOVATE</div>
+
+    <section class="service-section">
+        <div class="service-box">
+            <h2>Creative Production</h2>
+            <p>Bring your ideas to life with stunning visuals.</p>
+
+            <ul>
+                <li>Cinematic storytelling</li>
+                <li>Professional editing & effects</li>
+                <li>Modern & fresh creative style</li>
+            </ul>
+
+            <a href="#" class="service-btn">Explore Now →</a>
+        </div>
+
+        <div class="service-image">
+            <img src="https://i.pinimg.com/1200x/70/4e/54/704e54d345527e61bfb0747b85cf5854.jpg" alt="Creative Video">
+        </div>
+    </section>
+
+</div>

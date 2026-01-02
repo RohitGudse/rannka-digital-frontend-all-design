@@ -1,0 +1,106 @@
+<style>
+/* MAIN HERO SECTION */
+.wp-about-hero {
+    position: relative;
+    height: 80vh;
+    width: 100%;
+    background: url("https://i.pinimg.com/1200x/5f/0c/3a/5f0c3ab3476f9a46b6f967cac6b86dab.jpg") center/cover no-repeat !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 0 6%;
+    overflow: hidden;
+    color: #ffffff !important;
+}
+
+/* DARK OVERLAY */
+.wp-about-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(2px);
+    z-index: 1;
+}
+
+/* OPTIONAL LIGHT GLOW */
+.wp-floating-light {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    background: rgba(255, 255, 255, 0.12);
+    filter: blur(90px);
+    top: 20%;
+    left: 10%;
+    animation: wpFloat 5s ease-in-out infinite alternate;
+    z-index: 0;
+}
+
+@keyframes wpFloat {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(80px, -60px) scale(1.1); }
+}
+
+/* HEADING ANIMATION */
+.wp-about-heading {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 800;
+    letter-spacing: 2px;
+    opacity: 0;
+    transform: translateY(40px);
+    animation: wpTextUp 1.1s ease forwards;
+    z-index: 2;
+    color: #ffffff !important;
+}
+
+@keyframes wpTextUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* SUBTEXT ANIMATION */
+.wp-about-subtext {
+    margin-top: 20px;
+    font-size: clamp(2.1rem, 3vw, 1.8rem);
+    font-weight: 500;
+    max-width: 1000px;
+    line-height: 1.4;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: wpFadeIn 1.4s ease forwards;
+    animation-delay: 0.5s;
+    z-index: 2;
+    color: #ffffff !important;
+}
+
+@keyframes wpFadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .wp-floating-light { display: none; }
+    .wp-about-hero {
+        height: 65vh;
+        padding: 0 10%;
+    }
+}
+
+@media (max-width: 480px) {
+    .wp-about-hero { height: 55vh; }
+}
+</style>
+
+<section class="wp-about-hero">
+    <div class="wp-floating-light"></div>
+
+    <h1 class="wp-about-heading">About Us</h1>
+
+    <p class="wp-about-subtext">
+        Building Dreams. Creating Spaces. Delivering Trust.<br>
+        Forging Lasting Partnerships.
+    </p>
+</section>

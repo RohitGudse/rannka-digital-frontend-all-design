@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floor Plans</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: #0f0f0f;
+            color: #ffffff;
+        }
+
+        /* heading */
+        .main-heading {
+            text-align: center;
+            font-size: 54px;
+            font-weight: 700;
+            margin-top: 40px;
+            margin-bottom: 10px;
+            color: #ffd369;
+            letter-spacing: 1px;
+        }
+
+        /* heading */
+
+
+        .section {
+            width: 95%;
+            max-width: 1200px;
+            margin: 60px auto;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 0.8s ease;
+        }
+
+        .section.show {
+            opacity: 1;
+            transform: translateY(0px);
+        }
+
+        .floor-img {
+            width: 50%;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .floor-img img {
+            width: 100%;
+            border-radius: 12px;
+            animation: floating 6s infinite ease-in-out;
+        }
+
+        @keyframes floating {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(-6px, -8px) scale(1.03);
+            }
+
+            50% {
+                transform: translate(8px, -4px) scale(1.05);
+            }
+
+            75% {
+                transform: translate(-4px, 8px) scale(1.03);
+            }
+
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+        }
+
+        .floor-content {
+            width: 50%;
+        }
+
+        .floor-content h2 {
+            font-size: 50px;
+            margin-bottom: 30px;
+            color: #ffd369;
+        }
+
+        .floor-content ul {
+            margin: 20px 0;
+            padding-left: 12px;
+        }
+
+        .floor-content ul li {
+            margin: 10px 0;
+            font-size: 20px;
+        }
+
+        .floor-content button {
+            margin-top: 16px;
+            padding: 12px 26px;
+            border: none;
+            border-radius: 6px;
+            background: #ffd369;
+            color: #000000;
+            font-size: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .floor-content button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Reverse Layout for Floor 2 */
+        .reverse {
+            flex-direction: row-reverse;
+        }
+
+        @media(max-width: 768px) {
+
+            .section,
+            .reverse {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .floor-img,
+            .floor-content {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+    <h1 class="main-heading">Premium Floor Plan Layouts</h1>
+
+    <!-- FLOOR 1 -->
+    <div class="section">
+        <div class="floor-img">
+            <img src="https://i.pinimg.com/1200x/d3/f5/f3/d3f5f3ca9848726615510179bc32e7c2.jpg" alt="Floor 1">
+        </div>
+        <div class="floor-content">
+            <h2>1st Floor Plan</h2>
+            <p>Modern premium floor design with high-quality layout and optimal space usage.</p>
+            <ul>
+                <li>3 Bedrooms + 2 Bathrooms</li>
+                <li>Living Room + Kitchen + Dining Area</li>
+                <li>Balcony & Storage Room</li>
+                <li>Total Area: 1680 sq.ft</li>
+            </ul>
+
+        </div>
+    </div>
+
+    <!-- FLOOR 2 -->
+    <div class="section reverse">
+        <div class="floor-img">
+            <img src="https://i.pinimg.com/1200x/67/eb/d7/67ebd71f1b89bea9c8af784fca3fdbd1.jpg" alt="Floor 2">
+        </div>
+        <div class="floor-content">
+            <h2>2nd Floor Plan</h2>
+            <p>Luxury spacious layout with premium architecture and lighting flow.</p>
+            <ul>
+                <li>4 Bedrooms + 3 Bathrooms</li>
+                <li>Large Hall & Modular Kitchen</li>
+                <li>Mini Office Room + Balcony</li>
+                <li>Total Area: 2150 sq.ft</li>
+            </ul>
+
+        </div>
+    </div>
+
+    <script>
+        // Scroll Animation
+        const sections = document.querySelectorAll(".section");
+        const showOnScroll = () => {
+            sections.forEach(sec => {
+                const pos = sec.getBoundingClientRect().top;
+                if (pos < window.innerHeight - 100) {
+                    sec.classList.add("show");
+                }
+            });
+        };
+        window.addEventListener("scroll", showOnScroll);
+        window.addEventListener("load", showOnScroll);
+    </script>
+
+</body>
+
+</html>

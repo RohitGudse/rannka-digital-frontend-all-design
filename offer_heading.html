@@ -1,0 +1,204 @@
+<!-- Responsive Slider HTML -->
+<div class="custom-slider">
+    <div class="slides">
+        <div class="slide">
+            <img src="https://i.pinimg.com/1200x/52/fb/6c/52fb6ca7cd88e1474e454a20ba0b6df1.jpg" alt="">
+            <div class="slide-text">
+                <h2>Welcome to Our Website</h2>
+                <p>Discover amazing experiences</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://i.pinimg.com/1200x/db/ce/ce/dbcece2b23d18af4853eea81f8d13bea.jpg" alt="">
+            <div class="slide-text">
+                <h2>Explore Our Services</h2>
+                <p>We provide the best solutions for you</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://i.pinimg.com/736x/ff/97/bf/ff97bfc29aeeef0e5948e36228911f7d.jpg" alt="">
+            <div class="slide-text">
+                <h2>Join Our Community</h2>
+                <p>Connect with like-minded people</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://i.pinimg.com/736x/5d/d7/94/5dd7946470709dc65edffee59e8b081e.jpg" alt="">
+            <div class="slide-text">
+                <h2>Innovate with Us</h2>
+                <p>Bring your ideas to life</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://i.pinimg.com/1200x/25/8b/65/258b65a2ce33f7392d9774c5012a307b.jpg" alt="">
+            <div class="slide-text">
+                <h2>Stay Inspired</h2>
+                <p>Inspiration at every step</p>
+            </div>
+        </div>
+    </div>
+
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+</div>
+
+<style>
+    /* GENERAL FIX – Prevent WordPress Right Left Scrolling */
+    body,
+    html {
+        overflow-x: hidden !important;
+         background: #000000 !important;
+    }
+
+    /* Slider Container */
+    .custom-slider {
+        position: relative;
+        width: 80%;
+        max-width: 1000px;
+        margin: 50px auto;
+        overflow: hidden;
+        border-radius: 15px;
+
+        /* ⭐ BLACK BACKGROUND ADDED */
+        background: #000000 !important;
+    }
+
+    /* Slides Wrapper */
+    .slides {
+        display: flex;
+        transition: transform 0.6s ease-in-out;
+    }
+
+    /* Each Slide */
+    .slide {
+        min-width: 100%;
+        position: relative;
+
+        /* ⭐ BLACK BACKGROUND ADDED */
+        background: #000000 !important;
+    }
+
+    .slide img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    /* FORCE H2 COLOR – FIX FOR WORDPRESS */
+    .custom-slider .slide-text h2,
+    .custom-slider h2,
+    .slide-text h2 {
+        color: #b7ff00 !important;
+    }
+
+    /* Text Overlay */
+    .slide-text {
+        position: absolute;
+        bottom: 5%;
+        left: 50%;
+        transform: translateX(-50%) translateY(40px);
+        text-align: center;
+        opacity: 0;
+        transition: all 0.9s ease;
+        width: 100%;
+    }
+
+    .slide.active .slide-text {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    .slide-text h2 {
+        font-size: clamp(30px, 5vw, 55px);
+        font-weight: 700;
+        text-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+    }
+
+    .slide-text p {
+        font-size: 60px;
+        margin-top: 70px;
+        color: #ffffff;
+    }
+
+    /* Navigation Buttons */
+    .prev,
+    .next {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0, 0, 0, 0.6);
+        color: #ffffff;
+        font-size: 25px;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        z-index: 10;
+        transition: 0.3s;
+    }
+
+    .prev:hover,
+    .next:hover {
+        background: rgba(113, 155, 21, 0.9);
+    }
+
+    .prev {
+        left: 15px;
+    }
+
+    .next {
+        right: 15px;
+    }
+
+    /* MOBILE OPTIMIZATION */
+    @media (max-width: 768px) {
+        .slide-text {
+            bottom: 10%;
+        }
+
+        .slide-text h2 {
+            font-size: 32px;
+        }
+
+        .slide-text p {
+            font-size: 18px;
+        }
+    }
+</style>
+
+<script>
+    let index = 0;
+    const slides = document.querySelectorAll(".slide");
+    const slider = document.querySelector(".slides");
+    const total = slides.length;
+
+    function showSlide(i) {
+        slides.forEach(s => s.classList.remove("active"));
+        slides[i].classList.add("active");
+        slider.style.transform = `translateX(-${i * 100}%)`;
+    }
+
+    showSlide(index);
+
+    // Next Button
+    document.querySelector(".next").onclick = () => {
+        index = (index + 1) % total;
+        showSlide(index);
+    };
+
+    // Prev Button
+    document.querySelector(".prev").onclick = () => {
+        index = (index - 1 + total) % total;
+        showSlide(index);
+    };
+
+    // Auto Slide (Every 4 seconds)
+    setInterval(() => {
+        index = (index + 1) % total;
+        showSlide(index);
+    }, 4000);
+</script>

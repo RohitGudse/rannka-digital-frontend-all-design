@@ -1,0 +1,203 @@
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif !important;
+    }
+
+    body {
+        background: #000;
+        color: #fff;
+        overflow-x: hidden;
+    }
+
+    .mission-section {
+        text-align: center;
+        padding: 80px 20px;
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .mission-section h1 {
+        font-size: 70px;
+        font-weight: 600;
+        margin-bottom: 25px;
+
+        /* FIXED WHITE COLOR (WordPress override blocker) */
+        color: #fff !important;
+    }
+
+    .mission-section p {
+        font-size: 20px;
+        line-height: 32px;
+        margin-bottom: 25px;
+        opacity: 0.9;
+        color: #fff !important;
+    }
+
+    /* STATS GRID */
+    .stats-container {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-top: 40px;
+        flex-wrap: wrap;
+    }
+
+    .stat-box {
+        background: rgb(0, 0, 0);
+        padding: 35px 40px;
+        border-radius: 12px;
+        width: 230px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: 0.4s;
+        cursor: pointer;
+    }
+
+    .stat-box:hover {
+        transform: translateY(-10px) scale(1.05);
+        background: rgba(170, 255, 100, 0.1);
+        box-shadow: 0 0 25px rgb(115, 255, 0);
+        border-color: #9dff00;
+    }
+
+    .stat-number {
+        font-size: 45px;
+        font-weight: 700;
+        color: #b3ff00 !important;
+    }
+
+    .stat-label {
+        margin-top: 8px;
+        font-size: 17px;
+        opacity: 0.8;
+        color: #fff !important;
+    }
+
+    /* RESPONSIVE BREAKPOINTS */
+
+    @media (max-width: 1024px) {
+        .mission-section h1 {
+            font-size: 55px;
+        }
+        .stat-box {
+            width: 45%;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .mission-section h1 {
+            font-size: 45px;
+        }
+        .mission-section p {
+            font-size: 18px;
+        }
+        .stat-box {
+            width: 48%;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .mission-section h1 {
+            font-size: 38px;
+        }
+        .mission-section p {
+            font-size: 16px;
+            line-height: 28px;
+        }
+        .stat-box {
+            width: 100%;
+            padding: 25px 20px;
+        }
+        .stat-number {
+            font-size: 38px;
+        }
+    }
+
+    @media (max-width: 400px) {
+        .mission-section h1 {
+            font-size: 32px;
+        }
+    }
+</style>
+
+<section class="mission-section">
+    <h1>Our Mission</h1>
+
+    <p>
+        Our mission is to design and deliver spaces that elevate modern living. We believe every structure should
+        combine functionality, durability, and aesthetic brilliance.
+    </p>
+
+    <p>
+        From concept to completion, we ensure every project reflects precision engineering, transparent execution,
+        and long-lasting value.
+    </p>
+
+    <div class="stats-container">
+
+        <div class="stat-box" data-target="20">
+            <div class="stat-number">0</div>
+            <div class="stat-label">Years of Experience</div>
+        </div>
+
+        <div class="stat-box" data-target="320">
+            <div class="stat-number">0</div>
+            <div class="stat-label">Happy Clients</div>
+        </div>
+
+        <div class="stat-box" data-target="260">
+            <div class="stat-number">0</div>
+            <div class="stat-label">Repeated Clients</div>
+        </div>
+
+        <div class="stat-box" data-target="350">
+            <div class="stat-number">0</div>
+            <div class="stat-label">Completed Projects</div>
+        </div>
+
+    </div>
+</section>
+
+<script>
+    document.querySelectorAll(".stat-box").forEach(box => {
+        let counting = false;
+
+        box.addEventListener("mouseenter", () => {
+            if (counting) return;
+            counting = true;
+
+            const numberElement = box.querySelector(".stat-number");
+            const target = +box.getAttribute("data-target");
+
+            let count = 0;
+            const speed = 50;
+
+            const interval = setInterval(() => {
+                count += Math.ceil(target / 100);
+
+                if (count >= target) {
+                    count = target;
+
+                    if (target >= 1000) {
+                        numberElement.innerText = (target / 1000).toFixed(0) + "K+";
+                    } else {
+                        numberElement.innerText = count;
+                    }
+
+                    clearInterval(interval);
+                } else {
+                    numberElement.innerText = count;
+                }
+
+            }, speed);
+        });
+
+        box.addEventListener("mouseleave", () => {
+            counting = false;
+            box.querySelector(".stat-number").innerText = "0";
+        });
+    });
+</script>

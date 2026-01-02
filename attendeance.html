@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>One Page Attendance System</title>
+
+<style>
+*{box-sizing:border-box;font-family:Poppins,sans-serif}
+body{
+  margin:0;
+  background:linear-gradient(120deg,#667eea,#764ba2);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.container{
+  width:95%;
+  max-width:1100px;
+  background:#fff;
+  border-radius:15px;
+  box-shadow:0 20px 50px rgba(0,0,0,.3);
+  overflow:hidden;
+}
+
+header{
+  background:#343a40;
+  color:#fff;
+  padding:15px;
+  display:flex; 
+  justify-content:space-between;
+  align-items:center;
+}
+
+header button{
+  background:#ff5252;
+  border:none;
+  padding:8px 15px;
+  color:#fff;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+/* LOGIN */
+#login{
+  padding:40px;
+  text-align:center;
+}
+
+#login input{
+  width:280px;
+  padding:12px;
+  margin:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+#login button{
+  width:280px;
+  padding:12px;
+  background:#667eea;
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* DASHBOARDS */
+.section{display:none;padding:30px}
+
+.card{
+  background:#f8f9fa;
+  padding:20px;
+  border-radius:12px;
+  margin-bottom:20px;
+}
+
+.btn{
+  padding:10px 20px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  margin:5px;
+}
+
+.present{background:#28a745;color:#fff}
+.absent{background:#dc3545;color:#fff}
+.edit{background:#ffc107}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th,td{
+  padding:12px;
+  border-bottom:1px solid #ddd;
+  text-align:center;
+}
+
+@media(max-width:768px){
+  table{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header id="header" style="display:none">
+  <h3 id="roleText"></h3>
+  <button onclick="logout()">Logout</button>
+</header>
+
+<!-- LOGIN -->
+<div id="login">
+  <h2>Attendance System</h2>
+  <input type="text" id="username" placeholder="Username"><br>
+  <input type="password" id="password" placeholder="Password"><br>
+  <button onclick="login()">Login</button>
+  <p>Admin → admin / admin</p>
+  <p>User → user / user</p>
+</div>
+
+<!-- USER SECTION -->
+<div id="userSection" class="section">
+  <div class="card">
+    <h3>Mark Attendance</h3>
+    <p id="today"></p>
+    <button class="btn present" onclick="mark('Present')">Present</button>
+    <button class="btn absent" onclick="mark('Absent')">Absent</button>
+  </div>
+
+  <div class="card">
+    <h3>My Attendance</h3>
+    <table id="userTable">
+      <tr><th>Date</th><th>Status</th></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ADMIN SECTION -->
+<div id="adminSection" class="section">
+  <div class="card">
+    <h3>All Attendance Records</h3>
+    <table id="adminTable">
+      <tr><th>User</th><th>Date</th><th>Status</th></tr>
+    </table>
+  </div>
+</div>
+
+</div>
+
+<script>
+let attendance = JSON.parse(localStorage.getItem("attendance")) || [];
+
+document.getElementById("today").innerText =
+  "Today: " + new Date().toLocaleDateString();
+
+function login(){
+  let u = username.value;
+  let p = password.value;
+
+  if(u==="admin" && p==="admin"){
+    show("admin");
+  }else if(u==="user" && p==="user"){
+    show("user");
+  }else{
+    alert("Invalid login");
+  }
+}
+
+function show(role){
+  login.style.display="none";
+  header.style.display="flex";
+  roleText.innerText = role.toUpperCase()+" DASHBOARD";
+
+  if(role==="admin"){
+    adminSection.style.display="block";
+    loadAdmin();
+  }else{
+    userSection.style.display="block";
+    loadUser();
+  }
+}
+
+function mark(status){
+  let record={
+    user:"user",
+    date:new Date().toLocaleDateString(),
+    status
+  };
+  attendance.push(record);
+  localStorage.setItem("attendance",JSON.stringify(attendance));
+  loadUser();
+}
+
+function loadUser(){
+  userTable.innerHTML="<tr><th>Date</th><th>Status</th></tr>";
+  attendance.filter(a=>a.user==="user").forEach(a=>{
+    userTable.innerHTML+=`<tr><td>${a.date}</td><td>${a.status}</td></tr>`;
+  });
+}
+
+function loadAdmin(){
+  adminTable.innerHTML="<tr><th>User</th><th>Date</th><th>Status</th></tr>";
+  attendance.forEach(a=>{
+    adminTable.innerHTML+=`<tr><td>${a.user}</td><td>${a.date}</td><td>${a.status}</td></tr>`;
+  });
+}
+
+function logout(){
+  location.reload();
+}
+</script>
+
+</body>
+</html>

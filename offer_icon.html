@@ -1,0 +1,175 @@
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        overflow-x: hidden !important;
+    }
+
+    .features-section {
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+        max-width: 1000px;
+        margin: 100px auto;
+        flex-wrap: wrap;
+        text-align: center;
+        padding: 0 20px;
+    }
+
+    .feature {
+        flex: 1;
+        min-width: 200px;
+        padding: 30px 20px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #80ab13, #000000);
+        border: 1px solid #000000;
+        transition: transform 0.6s ease, box-shadow 0.6s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .feature::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(120deg, rgba(198, 255, 49, 0.4), rgba(255, 255, 255, 0.05), rgba(198, 255, 49, 0.4));
+        animation: rotateBG 6s linear infinite;
+        z-index: 0;
+    }
+
+    @keyframes rotateBG {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    .feature-icon img {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 15px;
+        transition: transform 0.5s ease;
+        position: relative;
+        z-index: 1;
+    }
+
+    .feature h3 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.0rem;
+        margin-bottom: 30px;
+        font-weight: 600;
+        color: #b7ff00;
+        z-index: 1;
+        position: relative;
+        animation: textFade 2s ease infinite alternate;
+    }
+
+    .feature p {
+        font-size: 1.0rem;
+        color: #ffffff;
+        line-height: 1.50;
+        z-index: 1;
+        position: relative;
+    }
+
+    .feature:hover {
+        transform: translateY(-10px) scale(1.03);
+        box-shadow: 0 15px 25px rgba(198, 255, 49, 0.3);
+    }
+
+    .feature:hover .feature-icon img {
+        transform: rotate(15deg) scale(1.2);
+    }
+
+    @keyframes textFade {
+        0% {
+            opacity: 0.6;
+            transform: translateY(0px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(-5px);
+        }
+    }
+
+    /* ---------- Responsive ---------- */
+
+    @media (max-width: 1024px) {
+        .feature h3 {
+            font-size: 1.4rem;
+        }
+
+        .feature p {
+            font-size: 0.95rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .features-section {
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .feature {
+            width: 100%;
+            margin: 0;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .feature h3 {
+            font-size: 1.2rem;
+        }
+
+        .feature p {
+            font-size: 0.9rem;
+        }
+
+        .feature-icon img {
+            width: 70px;
+            height: 70px;
+        }
+    }
+</style>
+
+
+<!-- Features Section -->
+<section class="features-section">
+    <div class="feature">
+        <div class="feature-icon">
+            <img src="https://img.icons8.com/ios-filled/50/000000/crane.png" alt="Premium Quality">
+        </div>
+        <h3>PREMIUM QUALITY CONSTRUCTION</h3>
+        <p>We deliver top-grade building materials and world-class construction quality at the best market price.
+            Every project is engineered with precision, durability, and long-term value in mind.</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">
+            <img src="https://img.icons8.com/ios-filled/50/000000/worker-male.png" alt="Skilled Team">
+        </div>
+        <h3>SKILLED & EXPERIENCED TEAM</h3>
+        <p>Our expert engineers, architects, and certified professionals ensure flawless execution—
+            from planning to final handover. We build safely, efficiently, and on time.</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">
+            <img src="https://img.icons8.com/ios-filled/50/000000/truck.png" alt="Fast Delivery">
+        </div>
+        <h3>FAST DELIVERY & SPECIAL OFFERS</h3>
+        <p>Get exclusive discounts on new building projects, premium materials, interior work, and renovation services.
+            We ensure quick delivery, transparent pricing, and guaranteed satisfaction.</p>
+    </div>
+</section>

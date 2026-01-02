@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Responsive Synced Background Slider</title>
+
+    <style>
+        /* ================= WORDPRESS SAFE RESET ================= */
+        .travel-slider * {
+            all: unset;
+            display: revert;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* ================= MAIN ================= */
+        .travel-slider {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        /* ================= BACKGROUND ================= */
+        .bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: background-image 0.8s ease-in-out;
+        }
+
+        .bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        /* ================= LEFT CONTENT ================= */
+        .left-content {
+            position: absolute;
+            left: 60px;
+            top: 50%;
+            transform: translateY(-50%);
+            max-width: 420px;
+            z-index: 2;
+        }
+
+        .left-content span {
+            letter-spacing: 2px;
+            font-size: 14px;
+        }
+
+        .left-content h1 {
+            font-size: 60px;
+            margin: 15px 0;
+        }
+
+        .left-content p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .left-content a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 26px;
+            border: 1px solid #fff;
+            cursor: pointer;
+        }
+
+        /* ================= SLIDER ================= */
+        .slider-area {
+            position: absolute;
+            right: 50px;
+            bottom: 80px;
+            z-index: 2;
+        }
+
+        .slider-track {
+            display: flex;
+            gap: 20px;
+            transition: transform 0.6s ease;
+        }
+
+        /* ================= SLIDE CARD ================= */
+        .slide {
+            width: 180px;
+            height: 260px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 14px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            opacity: 0.6;
+            transform: scale(0.9);
+            transition: all 0.5s ease;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1.15);
+        }
+
+        .slide span {
+            font-size: 12px;
+        }
+
+        .slide h3 {
+            font-size: 16px;
+        }
+
+        /* ================= NAV ================= */
+        .nav {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav button {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgb(87, 15, 15);
+            color: #fff;
+            cursor: pointer;
+            text-align: center;
+            
+        }
+
+        /* ================= TABLET RESPONSIVE ================= */
+        @media (max-width: 1024px) {
+            .left-content {
+                left: 40px;
+                max-width: 360px;
+            }
+
+            .left-content h1 {
+                font-size: 46px;
+            }
+
+            .slider-area {
+                right: 30px;
+                bottom: 60px;
+            }
+
+            .slide {
+                width: 160px;
+                height: 230px;
+            }
+        }
+
+        /* ================= MOBILE RESPONSIVE ================= */
+        @media (max-width: 768px) {
+
+            .travel-slider {
+                height: auto;
+                min-height: 100vh;
+            }
+
+            .left-content {
+                position: relative;
+                top: auto;
+                left: auto;
+                transform: none;
+                padding: 80px 20px 20px;
+                text-align: center;
+                max-width: 100%;
+            }
+
+            .left-content h1 {
+                font-size: 36px;
+            }
+
+            .slider-area {
+                position: relative;
+                right: auto;
+                bottom: auto;
+                padding: 20px;
+            }
+
+            .slider-track {
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .slide {
+                flex: 0 0 75%;
+                height: 220px;
+                scroll-snap-align: center;
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            .slide.active {
+                transform: scale(1);
+            }
+
+            .nav {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="travel-slider">
+
+        <!-- BACKGROUND -->
+        <div class="bg" id="bg"></div>
+
+        <!-- LEFT CONTENT -->
+        <div class="left-content">
+            <span>Switzerland Alps</span>
+            <h1>SAINT ANTÖNIEN</h1>
+            <p>Explore beautiful destinations with smooth animated transitions.</p>
+            <a href="#">DISCOVER LOCATION</a>
+        </div>
+
+        <!-- SLIDER -->
+        <div class="slider-area">
+            <div class="slider-track" id="track">
+
+                <div class="slide active"
+                    data-bg="http://rohitbuilder.rf.gd/wp-content/uploads/2025/12/Screenshot-2025-12-09-130142-1.png"
+                    style="background-image:url('http://rohitbuilder.rf.gd/wp-content/uploads/2025/12/Screenshot-2025-12-09-130142-1.png')">
+                    <span>United States</span>
+                    <h3>YOSEMITE</h3>
+                </div>
+
+                <div class="slide"
+                    data-bg="http://rohitbuilder.rf.gd/wp-content/uploads/2025/12/Screenshot-2025-12-09-130157-1.png"
+                    style="background-image:url('http://rohitbuilder.rf.gd/wp-content/uploads/2025/12/Screenshot-2025-12-09-130157-1.png')">
+                    <span>Morocco</span>
+                    <h3>MERZOUGA</h3>
+                </div>
+
+                <div class="slide" data-bg="http://rohitbuilder.rf.gd/wp-content/uploads/2025/12/superia.jpg"
+                    style="background-image:url('http://rohitbuilder.rf.gd/wp-content/uploads/2025/12/superia.jpg')">
+                    <span>Japan</span>
+                    <h3>NAGANO</h3>
+                </div>
+
+                <div class="slide"
+                    data-bg="http://rohitbuilder.rf.gd/wp-content/uploads/2025/12/Screenshot-2025-12-09-130210-1.png"
+                    style="background-image:url('http://rohitbuilder.rf.gd/wp-content/uploads/2025/12/Screenshot-2025-12-09-130210-1.png')">
+                    <span>California</span>
+                    <h3>LOS ANGELES</h3>
+                </div>
+
+            </div>
+
+            <!-- BUTTONS -->
+            <div class="nav">
+                <button onclick="prev()">‹</button>
+                <button onclick="next()">›</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const track = document.getElementById('track');
+        const bg = document.getElementById('bg');
+        let index = 0;
+
+        function updateSlider() {
+            slides.forEach(s => s.classList.remove('active'));
+            slides[index].classList.add('active');
+            bg.style.backgroundImage = `url('${slides[index].dataset.bg}')`;
+            track.style.transform = `translateX(-${index * 200}px)`;
+        }
+
+        function next() {
+            index = (index + 1) % slides.length;
+            updateSlider();
+        }
+
+        function prev() {
+            index = (index - 1 + slides.length) % slides.length;
+            updateSlider();
+        }
+
+        updateSlider();
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,208 @@
+<style>
+    /* RESET */
+    * {
+        box-sizing: border-box !important;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif !important;
+        margin: 0;
+        padding: 0;
+        background: #000 !important;
+        color: #b3ff00 !important;
+    }
+
+    /* HEADING */
+    .hot-offer {
+        text-align: center !important;
+        font-size: 50px !important;
+        font-weight: 800 !important;
+        margin: 40px 0 20px 0 !important;
+        color: #b3ff00 !important;
+        text-transform: uppercase !important;
+    }
+
+    /* ---- ONE ROW FIX ---- */
+    .modern-hero {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 40px 5%;
+        gap: 40px;
+
+        flex-wrap: nowrap !important; /* Do NOT go to next line */
+        overflow-x: auto;             /* scroll instead of breaking */
+        white-space: nowrap;
+    }
+
+    /* LEFT AREA */
+    .hero-left {
+        width: 45% !important;
+        display: inline-block;
+        white-space: normal;
+    }
+
+    .big-title {
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1.1;
+        color: #b3ff00;
+        margin-bottom: 25px;
+    }
+
+    /* IMAGE ROW */
+    .image-row {
+        display: flex;
+        gap: 20px;
+        flex-wrap: nowrap !important;
+    }
+
+    .small-img {
+        width: 280px !important;
+        height: 180px !important;
+        object-fit: cover;
+        border-radius: 18px !important;
+        box-shadow: 0 10px 20px rgba(255,255,255,0.3);
+        transition: 0.5s ease;
+    }
+
+    .small-img:hover {
+        transform: rotateY(15deg) rotateX(10deg) scale(1.05);
+        box-shadow: 0 20px 40px rgba(179,255,0,0.8);
+    }
+
+    /* INFO CARD */
+    .info-card {
+        background: #000;
+        padding: 10px 16px;
+        border-radius: 30px;
+        box-shadow: 0 8px 25px rgb(149, 255, 0);
+        margin-top: 25px;
+        font-size: 10px;
+        text-align: center;
+        color: #fff;
+        width: 90%;
+    }
+
+    .cta-btn {
+        background: #000;
+        color: #fff;
+        border: 2px solid #b3ff00;
+        padding: 12px 22px;
+        border-radius: 30px;
+        font-size: 20px;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+
+    /* RIGHT AREA */
+    .hero-right {
+        width: 40% !important;
+        display: inline-block;
+        position: relative;
+    }
+
+    .big-img {
+        width: 100%;
+        max-width: 420px !important;
+        height: 350px !important;
+        object-fit: cover !important;
+        border-radius: 30px;
+        animation: floatImg 6s ease-in-out infinite;
+    }
+
+    @keyframes floatImg {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+
+    /* LAST POST CARD */
+    .last-post-card {
+        position: absolute;
+        bottom: 15px;
+        left: 15px;
+        width: 250px;
+        background: rgba(255,255,255,0.35);
+        padding: 18px;
+        backdrop-filter: blur(10px);
+        border-radius: 18px;
+    }
+
+    .tag {
+        background: #fff;
+        padding: 5px 10px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 700;
+        color: #000;
+    }
+
+    .round-btn {
+        background: #000;
+        color: #b3ff00;
+        padding: 6px 12px;
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 800px) {
+        .modern-hero {
+            gap: 20px;
+        }
+        .small-img {
+            width: 240px !important;
+            height: 160px !important;
+        }
+        .big-img {
+            height: 300px !important;
+        }
+    }
+</style>
+
+<h2 class="hot-offer">Premium Offer Bundle</h2>
+
+<section class="modern-hero">
+
+    <!-- LEFT SIDE -->
+    <div class="hero-left">
+
+        <h1 class="big-title">
+            CRAFTING HOMES <br>
+            FOR MODERN <br>
+            LIVING
+        </h1>
+
+        <div class="image-row">
+            <img src="https://i.pinimg.com/1200x/52/fb/6c/52fb6ca7cd88e1474e454a20ba0b6df1.jpg" class="small-img">
+            <img src="https://i.pinimg.com/1200x/52/fb/6c/52fb6ca7cd88e1474e454a20ba0b6df1.jpg" class="small-img">
+        </div>
+
+        <div class="info-card">
+            Explore our modules designed to enhance your living experience.
+            Transform your vision of a dream home into reality with elegant
+            design and smart architecture.
+
+            <br><br>
+            <button class="cta-btn">All Catalog ➜</button>
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="hero-right">
+        <img src="https://i.pinimg.com/736x/b3/00/40/b300401d99c0a18894d767c48f999b53.jpg" class="big-img">
+
+        <div class="last-post-card">
+            <span class="tag">LAST POST</span>
+            <p>We bring you innovative solutions, smart advice, and modern design concepts.</p>
+            <button class="round-btn">➜</button>
+        </div>
+    </div>
+
+</section>
